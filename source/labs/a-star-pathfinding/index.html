@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="可单步运行并比较启发式函数的 A* 路径搜索实验" />
+    <title>A* 路径搜索实验</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">INTERACTIVE ALGORITHM NOTEBOOK · 交互式算法笔记</p>
+          <h1>A* 路径搜索实验</h1>
+          <p>逐步观察开放列表、已扩展节点和最终路径，比较不同启发式函数怎样改变搜索范围。</p>
+        </div>
+        <div class="formula-card" aria-label="A* 评分函数">
+          <span>每一步选择最小值</span>
+          <strong>f(n) = g(n) + h(n)</strong>
+          <small>已走代价 + 剩余估计</small>
+        </div>
+      </header>
+
+      <section class="lab-card" aria-labelledby="lab-title">
+        <div class="lab-title-row">
+          <div>
+            <span class="section-number">01</span>
+            <div>
+              <p class="kicker">LIVE SEARCH</p>
+              <h2 id="lab-title">路径搜索台</h2>
+            </div>
+          </div>
+          <p id="heuristicNote" class="heuristic-note"></p>
+        </div>
+
+        <div class="toolbar" aria-label="搜索控制">
+          <label>
+            <span>启发式函数</span>
+            <select id="heuristicSelect">
+              <option value="manhattan">曼哈顿距离（可采纳）</option>
+              <option value="euclidean">欧氏距离（可采纳）</option>
+              <option value="zero">h = 0（退化为 Dijkstra）</option>
+              <option value="weighted">加权 1.2×h（快，可能次优）</option>
+            </select>
+          </label>
+          <button id="stepButton" class="button button-primary" type="button">单步</button>
+          <button id="autoButton" class="button button-primary" type="button">自动播放</button>
+          <button id="resetButton" class="button" type="button">重置搜索</button>
+          <button id="randomButton" class="button" type="button">随机地图</button>
+        </div>
+
+        <div class="edit-row">
+          <span>编辑地图</span>
+          <div class="segmented" role="group" aria-label="地图编辑工具">
+            <button type="button" data-mode="wall" class="active">画墙</button>
+            <button type="button" data-mode="start">移动起点 S</button>
+            <button type="button" data-mode="goal">移动终点 G</button>
+          </div>
+          <small id="editHint">点击或拖动网格以添加、擦除墙体。</small>
+        </div>
+
+        <div class="stats" aria-label="搜索状态">
+          <div><span>已扩展</span><strong id="expandedCount">0</strong></div>
+          <div><span>开放列表</span><strong id="openCount">1</strong></div>
+          <div><span>当前评分</span><strong id="currentScore">—</strong></div>
+          <div><span>路径长度</span><strong id="pathLength">—</strong></div>
+        </div>
+
+        <p id="resultMessage" class="result-message" aria-live="polite">点击“单步”，观察 A* 每次如何选择 f 最小的节点。</p>
+
+        <div class="grid-scroller">
+          <div id="grid" class="grid" role="grid" aria-label="A* 路径搜索网格"></div>
+        </div>
+
+        <div class="legend" aria-label="颜色图例">
+          <span><i class="wall"></i>墙</span>
+          <span><i class="start"></i>起点 S</span>
+          <span><i class="goal"></i>终点 G</span>
+          <span><i class="open"></i>开放列表（未展开）</span>
+          <span><i class="closed"></i>已展开（格内数字为 f）</span>
+          <span><i class="path"></i>最终路径</span>
+          <span><i class="current"></i>当前节点</span>
+        </div>
+
+        <div class="experiment-tip">
+          <b>推荐实验</b>
+          <p>同一张地图分别运行“h = 0”和“曼哈顿距离”，比较路径长度与扩展节点数；再试试加权启发式，观察速度与最优性的取舍。</p>
+        </div>
+      </section>
+
+      <section class="concepts" aria-label="A* 三个评分概念">
+        <article><span>g(n)</span><h3>已经走过</h3><p>从起点到当前节点的真实累计代价。</p></article>
+        <article><span>h(n)</span><h3>还要走多远</h3><p>从当前节点到终点的估计代价。</p></article>
+        <article><span>f(n)</span><h3>预计总成本</h3><p>A* 优先扩展 f 值最小的候选节点。</p></article>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -32,6 +32,9 @@ skip_render:
   - labs/regularized-logistic-regression/index.html
   - labs/regularized-logistic-regression/app.js
   - labs/regularized-logistic-regression/styles.css
+  - labs/a-star-pathfinding/index.html
+  - labs/a-star-pathfinding/app.js
+  - labs/a-star-pathfinding/styles.css
 
 # Writing
 new_post_name: :title.md # File name of new posts
