@@ -35,6 +35,11 @@ skip_render:
   - labs/a-star-pathfinding/index.html
   - labs/a-star-pathfinding/app.js
   - labs/a-star-pathfinding/styles.css
+  - labs/a-star-pathfinding/warehouse.html
+  - labs/a-star-pathfinding/warehouse-engine.js
+  - labs/a-star-pathfinding/warehouse-worker.js
+  - labs/a-star-pathfinding/warehouse-ui.js
+  - labs/a-star-pathfinding/warehouse.css
 
 # Writing
 new_post_name: :title.md # File name of new posts

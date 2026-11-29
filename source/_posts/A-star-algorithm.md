@@ -91,3 +91,14 @@ $$
 如果当前阅读器没有显示嵌入页面，可以[打开完整实验](/labs/a-star-pathfinding/)。在实验页中点击网格可画墙，也可以移动起点和终点。
 
 启发式函数不是越大越好。真正关键的是它要尽可能接近真实剩余代价，同时又不超过真实代价。估计太小，A* 会退化成大范围搜索；估计过大，搜索会更激进，却可能牺牲最优性。
+
+<div style="margin: 1.5rem 0; border: 1px solid #d9dde5; border-radius: 14px; overflow: hidden; background: #fff;">
+  <iframe
+    src="/labs/a-star-pathfinding/warehouse.html"
+    title="优化 A* 仓库巡检与返航演示"
+    width="100%"
+    height="1500"
+    loading="lazy"
+    style="display:block;border:0;">
+  </iframe>
+</div>

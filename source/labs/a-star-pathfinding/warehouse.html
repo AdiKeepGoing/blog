@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>优化 A* 仓库巡检演示</title>
+  <link rel="stylesheet" href="./warehouse.css">
+  <style>
+    main{max-width:1360px;padding:22px}
+    .warehouse-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}
+    .warehouse-heading h1{font-size:25px;margin:0}
+    .warehouse-heading span{font-size:14px;color:#657572}
+    .workspace{grid-template-columns:minmax(0,1fr) 280px}
+    .route-panel{margin-bottom:25px;grid-template-columns:180px 1fr}
+    .comparison{margin-bottom:0}
+    @media(max-width:760px){main{padding:14px}.warehouse-heading{display:block}.warehouse-heading span{display:block;margin-top:7px}.workspace{grid-template-columns:1fr}.route-panel{grid-template-columns:1fr}.route-panel #run-detail{grid-column:1}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="warehouse-heading"><h1>优化 A* · 仓库巡检与返航</h1><span>浏览器实时计算 · 无需后端</span></div>
+  <section class="workspace" aria-label="交互式搜索演示">
+    <div class="map-panel">
+      <div class="panel-heading"><h2>仓库巡检台</h2><span id="map-meta">读取地图…</span></div>
+      <div class="canvas-wrap"><canvas id="map" width="990" height="630" aria-label="仓库地图、六个检查点、搜索区域和巡检路线"></canvas></div>
+      <div class="legend">
+        <span><i class="swatch wall"></i>货架 / 墙</span><span><i class="swatch base"></i>基站 B</span>
+        <span><i class="swatch checkpoint"></i>检查点 1–6</span><span><i class="swatch expanded"></i>展开区域</span>
+        <span><i class="swatch path"></i>巡检路径</span><span><i class="swatch returning"></i>返航段</span>
+      </div>
+    </div>
+    <aside class="controls">
+      <label for="algorithm">搜索策略</label>
+      <select id="algorithm">
+        <option value="baseline">基础 A* · 曼哈顿 MST</option>
+        <option value="optimized" selected>优化 A* · 真实距离 + 缓存 + 父结点</option>
+        <option value="ucs">UCS · 不使用启发式</option>
+        <option value="distance">消融：仅换成真实距离</option>
+        <option value="cached">消融：真实距离 + MST 缓存</option>
+      </select>
+      <p id="algorithm-note" class="muted"></p>
+      <div class="button-grid"><button id="step" class="primary">单步搜索</button><button id="play">自动播放</button>
+        <button id="finish">直接看完整路线</button><button id="reset">重置演示</button></div>
+      <label for="speed">每帧播放事件数 <output id="speed-value">10</output></label>
+      <input id="speed" type="range" min="1" max="200" value="10">
+      <div class="metrics">
+        <div><span>已展开状态</span><strong id="expanded">0</strong></div>
+        <div><span>开放列表</span><strong id="open">1</strong></div>
+        <div><span>当前 g / h / f</span><strong id="scores" class="compact">— / — / —</strong></div>
+        <div><span>完整路径长度</span><strong id="steps">—</strong></div>
+      </div>
+      <div class="state-box"><span class="muted">当前位置与检查点访问状态</span>
+        <p id="position">基站</p><div id="mask-bits" aria-label="检查点访问情况"></div>
+        <small>位串从右向左对应检查点 1–6；不同访问记录是不同状态。</small>
+      </div>
+      <p id="status" role="status" aria-live="polite">选择算法，单步观察或播放完整搜索。</p>
+    </aside>
+  </section>
+  <section class="route-panel" aria-label="搜索结果">
+    <div><h2>巡检与返航结果</h2></div>
+    <p id="route-order">完成搜索后显示实际检查点访问顺序。</p>
+    <p id="run-detail" class="muted">浏览器直接执行算法，无需启动本地服务。</p>
+  </section>
+  <section class="comparison">
+    <div class="section-heading"><h2>同一任务，五组算法对比</h2><button id="compare" class="primary">运行五组实测对比</button></div>
+    <p id="compare-status" class="muted">枚举 720 种访问顺序，独立核对最优闭环代价。</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>算法</th><th>路径长度</th><th>展开状态</th><th>预处理 ms</th><th>搜索 ms</th><th>总耗时 ms</th><th>MST 次数</th><th>路径复制</th></tr></thead>
+      <tbody id="comparison-body"><tr><td colspan="8">点击按钮，在你的浏览器中现场计算。</td></tr></tbody>
+    </table></div>
+    <p class="fine-print">各耗时列分别取 3 次冷缓存运行的中位数，包含距离预处理、不记录动画轨迹。时间随设备与浏览器变化。</p>
+  </section>
+</main>
+<script src="./warehouse-engine.js"></script>
+<script src="./warehouse-ui.js"></script>
+</body>
+</html>
