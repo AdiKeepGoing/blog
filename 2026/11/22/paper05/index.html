@@ -28,7 +28,7 @@
 <meta property="og:description" content="📌AnomalyGFM: Graph Foundation Model for Zero&#x2F;Few-shot Anomaly Detection">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-22T14:42:00.000Z">
-<meta property="article:modified_time" content="2026-11-29T11:07:36.805Z">
+<meta property="article:modified_time" content="2026-12-05T09:08:45.426Z">
 <meta property="article:author" content="ADI">
 <meta property="article:tag" content="Prototype">
 <meta property="article:tag" content="图基础模型">
@@ -117,7 +117,6 @@ function showBuyMeCoffeeQR() {
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
@@ -230,7 +229,8 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style></head>
+</style><link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
+</head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -290,7 +290,7 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="nav-number">1.</span> <span class="nav-text">图神经网络基础知识</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5"><span class="nav-number">1.1.</span> <span class="nav-text">一、基础概念</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80"><span class="nav-number">1.2.</span> <span class="nav-text">二、图神经网络的数学基础</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%EF%BC%88Adjacency-Matrix%EF%BC%89"><span class="nav-number">1.2.1.</span> <span class="nav-text">2.1 邻接矩阵（Adjacency Matrix）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E7%89%B9%E5%BE%81%E7%9F%A9%E9%98%B5%EF%BC%88Feature-Matrix%EF%BC%89"><span class="nav-number">1.2.2.</span> <span class="nav-text">2.2 特征矩阵（Feature Matrix）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E5%BA%A6%E7%9F%A9%E9%98%B5%EF%BC%88Degree-Matrix%EF%BC%89"><span class="nav-number">1.2.3.</span> <span class="nav-text">2.3 度矩阵（Degree Matrix）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86"><span class="nav-number">1.3.</span> <span class="nav-text">三、图神经网络的核心原理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E4%BF%A1%E6%81%AF%E4%BC%A0%E9%80%92%E4%B8%8E%E7%89%B9%E5%BE%81%E8%81%9A%E5%90%88"><span class="nav-number">1.3.1.</span> <span class="nav-text">3.1 信息传递与特征聚合</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E6%B6%88%E6%81%AF%E4%BC%A0%E9%80%92%E7%9A%84%E6%95%B0%E5%AD%A6%E8%A1%A8%E7%A4%BA"><span class="nav-number">1.3.2.</span> <span class="nav-text">3.2 消息传递的数学表示</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-3-%E5%A4%9A%E5%B1%82%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="nav-number">1.3.3.</span> <span class="nav-text">3.3 多层图神经网络</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%BB%8F%E5%85%B8%E7%9A%84%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.4.</span> <span class="nav-text">四、经典的图神经网络模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E4%B8%BB%E8%A6%81%E4%BB%BB%E5%8A%A1"><span class="nav-number">1.5.</span> <span class="nav-text">五、图神经网络的主要任务</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E8%8A%82%E7%82%B9%E5%88%86%E7%B1%BB%EF%BC%88Node-Classification%EF%BC%89"><span class="nav-number">1.5.1.</span> <span class="nav-text">5.1 节点分类（Node Classification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-%E9%93%BE%E6%8E%A5%E9%A2%84%E6%B5%8B%EF%BC%88Link-Prediction%EF%BC%89"><span class="nav-number">1.5.2.</span> <span class="nav-text">5.2 链接预测（Link Prediction）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-%E5%9B%BE%E5%88%86%E7%B1%BB%EF%BC%88Graph-Classification%EF%BC%89"><span class="nav-number">1.5.3.</span> <span class="nav-text">5.3 图分类（Graph Classification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-4-%E5%9B%BE%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%EF%BC%88Graph-Anomaly-Detection%EF%BC%89"><span class="nav-number">1.5.4.</span> <span class="nav-text">5.4 图异常检测（Graph Anomaly Detection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-5-%E4%B8%8D%E5%90%8C%E4%BB%BB%E5%8A%A1%E4%B9%8B%E9%97%B4%E7%9A%84%E5%AF%B9%E6%AF%94"><span class="nav-number">1.5.5.</span> <span class="nav-text">5.5 不同任务之间的对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%BC%A0%E7%BB%9F%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">1.6.</span> <span class="nav-text">六、图神经网络与传统神经网络的区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%BB%E7%BB%93%E4%B8%8E%E5%90%8E%E7%BB%AD%E5%AD%A6%E4%B9%A0%E5%BB%BA%E8%AE%AE"><span class="nav-number">1.7.</span> <span class="nav-text">七、总结与后续学习建议</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%95%B4%E4%BD%93%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">1.7.1.</span> <span class="nav-text">7.1 图神经网络的整体处理流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E6%80%BB%E7%BB%93"><span class="nav-number">1.7.2.</span> <span class="nav-text">7.2 总结</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E7%9F%A5%E8%AF%86"><span class="nav-number">2.</span> <span class="nav-text">相关专业知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">3.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B4%A1%E7%8C%AE"><span class="nav-number">4.</span> <span class="nav-text">贡献</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%96%B9%E6%B3%95"><span class="nav-number">5.</span> <span class="nav-text">方法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%BE%E8%A7%A3"><span class="nav-number">5.1.</span> <span class="nav-text">图解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Figure-1%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E4%BD%BF%E7%94%A8%E6%AE%8B%E5%B7%AE%E7%A9%BA%E9%97%B4%EF%BC%9F"><span class="nav-number">5.1.1.</span> <span class="nav-text">Figure 1：为什么要使用残差空间？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Figure-2%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="nav-number">5.1.2.</span> <span class="nav-text">Figure 2：模型整体结构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AC%E5%BC%8F"><span class="nav-number">5.2.</span> <span class="nav-text">公式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AC%E5%BC%8F%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="nav-number">5.3.</span> <span class="nav-text">公式之间的关系</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C"><span class="nav-number">6.</span> <span class="nav-text">实验</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E9%9B%B6%E6%A0%B7%E6%9C%AC%E5%AE%9E%E9%AA%8C%EF%BC%88Table-2%EF%BC%89"><span class="nav-number">6.1.</span> <span class="nav-text">1. 零样本实验（Table 2）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%AE%9E%E9%AA%8C%EF%BC%88Table-3%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">2. 少样本实验（Table 3）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E5%AE%9E%E9%AA%8C%EF%BC%88Table-4%E3%80%81Figure-3%EF%BC%89"><span class="nav-number">6.3.</span> <span class="nav-text">3. 大规模图实验（Table 4、Figure 3）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%B6%88%E8%9E%8D%E5%AE%9E%E9%AA%8C%EF%BC%88Table-5%EF%BC%89"><span class="nav-number">6.4.</span> <span class="nav-text">4. 消融实验（Table 5）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="nav-number">1.</span> <span class="nav-text">图神经网络基础知识</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5"><span class="nav-number">1.1.</span> <span class="nav-text">一、基础概念</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80"><span class="nav-number">1.2.</span> <span class="nav-text">二、图神经网络的数学基础</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%EF%BC%88Adjacency-Matrix%EF%BC%89"><span class="nav-number">1.2.1.</span> <span class="nav-text">2.1 邻接矩阵（Adjacency Matrix）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E7%89%B9%E5%BE%81%E7%9F%A9%E9%98%B5%EF%BC%88Feature-Matrix%EF%BC%89"><span class="nav-number">1.2.2.</span> <span class="nav-text">2.2 特征矩阵（Feature Matrix）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E5%BA%A6%E7%9F%A9%E9%98%B5%EF%BC%88Degree-Matrix%EF%BC%89"><span class="nav-number">1.2.3.</span> <span class="nav-text">2.3 度矩阵（Degree Matrix）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86"><span class="nav-number">1.3.</span> <span class="nav-text">三、图神经网络的核心原理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E4%BF%A1%E6%81%AF%E4%BC%A0%E9%80%92%E4%B8%8E%E7%89%B9%E5%BE%81%E8%81%9A%E5%90%88"><span class="nav-number">1.3.1.</span> <span class="nav-text">3.1 信息传递与特征聚合</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E6%B6%88%E6%81%AF%E4%BC%A0%E9%80%92%E7%9A%84%E6%95%B0%E5%AD%A6%E8%A1%A8%E7%A4%BA"><span class="nav-number">1.3.2.</span> <span class="nav-text">3.2 消息传递的数学表示</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-3-%E5%A4%9A%E5%B1%82%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="nav-number">1.3.3.</span> <span class="nav-text">3.3 多层图神经网络</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%BB%8F%E5%85%B8%E7%9A%84%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.4.</span> <span class="nav-text">四、经典的图神经网络模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E4%B8%BB%E8%A6%81%E4%BB%BB%E5%8A%A1"><span class="nav-number">1.5.</span> <span class="nav-text">五、图神经网络的主要任务</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E8%8A%82%E7%82%B9%E5%88%86%E7%B1%BB%EF%BC%88Node-Classification%EF%BC%89"><span class="nav-number">1.5.1.</span> <span class="nav-text">5.1 节点分类（Node Classification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-%E9%93%BE%E6%8E%A5%E9%A2%84%E6%B5%8B%EF%BC%88Link-Prediction%EF%BC%89"><span class="nav-number">1.5.2.</span> <span class="nav-text">5.2 链接预测（Link Prediction）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-%E5%9B%BE%E5%88%86%E7%B1%BB%EF%BC%88Graph-Classification%EF%BC%89"><span class="nav-number">1.5.3.</span> <span class="nav-text">5.3 图分类（Graph Classification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-4-%E5%9B%BE%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%EF%BC%88Graph-Anomaly-Detection%EF%BC%89"><span class="nav-number">1.5.4.</span> <span class="nav-text">5.4 图异常检测（Graph Anomaly Detection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-5-%E4%B8%8D%E5%90%8C%E4%BB%BB%E5%8A%A1%E4%B9%8B%E9%97%B4%E7%9A%84%E5%AF%B9%E6%AF%94"><span class="nav-number">1.5.5.</span> <span class="nav-text">5.5 不同任务之间的对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%BC%A0%E7%BB%9F%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">1.6.</span> <span class="nav-text">六、图神经网络与传统神经网络的区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%BB%E7%BB%93%E4%B8%8E%E5%90%8E%E7%BB%AD%E5%AD%A6%E4%B9%A0%E5%BB%BA%E8%AE%AE"><span class="nav-number">1.7.</span> <span class="nav-text">七、总结与后续学习建议</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%9A%84%E6%95%B4%E4%BD%93%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">1.7.1.</span> <span class="nav-text">7.1 图神经网络的整体处理流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E6%80%BB%E7%BB%93"><span class="nav-number">1.7.2.</span> <span class="nav-text">7.2 总结</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%9B%B8%E5%85%B3%E4%B8%93%E4%B8%9A%E7%9F%A5%E8%AF%86"><span class="nav-number">2.</span> <span class="nav-text">相关专业知识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">3.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B4%A1%E7%8C%AE"><span class="nav-number">4.</span> <span class="nav-text">贡献</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%96%B9%E6%B3%95"><span class="nav-number">5.</span> <span class="nav-text">方法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%BE%E8%A7%A3"><span class="nav-number">5.1.</span> <span class="nav-text">图解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Figure-1%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E4%BD%BF%E7%94%A8%E6%AE%8B%E5%B7%AE%E7%A9%BA%E9%97%B4%EF%BC%9F"><span class="nav-number">5.1.1.</span> <span class="nav-text">Figure 1：为什么要使用残差空间？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Figure-2%EF%BC%9A%E6%A8%A1%E5%9E%8B%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="nav-number">5.1.2.</span> <span class="nav-text">Figure 2：模型整体结构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AC%E5%BC%8F"><span class="nav-number">5.2.</span> <span class="nav-text">公式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AC%E5%BC%8F%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="nav-number">5.3.</span> <span class="nav-text">公式之间的关系</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9E%E9%AA%8C"><span class="nav-number">6.</span> <span class="nav-text">实验</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E9%9B%B6%E6%A0%B7%E6%9C%AC%E5%AE%9E%E9%AA%8C%EF%BC%88Table-2%EF%BC%89"><span class="nav-number">6.1.</span> <span class="nav-text">1. 零样本实验（Table 2）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%AE%9E%E9%AA%8C%EF%BC%88Table-3%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">2. 少样本实验（Table 3）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%A4%A7%E8%A7%84%E6%A8%A1%E5%9B%BE%E5%AE%9E%E9%AA%8C%EF%BC%88Table-4%E3%80%81Figure-3%EF%BC%89"><span class="nav-number">6.3.</span> <span class="nav-text">3. 大规模图实验（Table 4、Figure 3）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%B6%88%E8%9E%8D%E5%AE%9E%E9%AA%8C%EF%BC%88Table-5%EF%BC%89"><span class="nav-number">6.4.</span> <span class="nav-text">4. 消融实验（Table 5）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#AnomalyGFM-%E5%A4%8D%E7%8E%B0%E8%AE%B0%E5%BD%95"><span class="nav-number">8.</span> <span class="nav-text">AnomalyGFM 复现记录</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA"><span class="nav-number">8.1.</span> <span class="nav-text">在线演示</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81%E4%B8%8E%E6%95%B0%E6%8D%AE"><span class="nav-number">8.2.</span> <span class="nav-text">代码与数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="nav-number">8.3.</span> <span class="nav-text">预训练</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E6%A0%87%E5%9B%BE%E8%AF%84%E4%BB%B7"><span class="nav-number">8.4.</span> <span class="nav-text">目标图评价</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E5%9C%B0%E7%BB%93%E6%9E%9C"><span class="nav-number">8.5.</span> <span class="nav-text">本地结果</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%BE%E5%92%8C%E6%8C%87%E6%A0%87%E7%9A%84%E8%AF%BB%E6%B3%95"><span class="nav-number">8.6.</span> <span class="nav-text">图和指标的读法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E5%9C%B0%E8%BF%90%E8%A1%8C"><span class="nav-number">8.7.</span> <span class="nav-text">本地运行</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A0%E8%BD%BD%E6%96%B9%E5%BC%8F"><span class="nav-number">8.8.</span> <span class="nav-text">加载方式</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -393,7 +393,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-29 11:07:36" itemprop="dateModified" datetime="2026-11-29T11:07:36+00:00">2026-11-29</time>
+      <time title="修改时间：2026-12-05 09:08:45" itemprop="dateModified" datetime="2026-12-05T09:08:45+00:00">2026-12-05</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -419,14 +419,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>12k</span>
+      <span>14k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>42 分钟</span>
+      <span>50 分钟</span>
     </span>
 </div>
 
@@ -437,7 +437,10 @@ mjx-container[display="true"] + br {
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="图神经网络基础知识"><a href="#图神经网络基础知识" class="headerlink" title="图神经网络基础知识"></a>图神经网络基础知识</h1><h2 id="一、基础概念"><a href="#一、基础概念" class="headerlink" title="一、基础概念"></a>一、基础概念</h2><p><strong>图神经网络</strong>：是一类专门用于处理图结构数据（Graph-Structured Data）的神经网络（深度学习模型）。</p>
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>本文新增了 <a href="#anomalygfm-reproduction">AnomalyGFM 真实实验与复现过程</a>，可切换数据集、查看节点分数和训练曲线。也可以 <a href="/labs/anomalygfm/">直接打开交互演示</a>。</p>
+</blockquote>
+<h1 id="图神经网络基础知识"><a href="#图神经网络基础知识" class="headerlink" title="图神经网络基础知识"></a>图神经网络基础知识</h1><h2 id="一、基础概念"><a href="#一、基础概念" class="headerlink" title="一、基础概念"></a>一、基础概念</h2><p><strong>图神经网络</strong>：是一类专门用于处理图结构数据（Graph-Structured Data）的神经网络（深度学习模型）。</p>
 <p><strong>核心思想</strong>：通过节点之间的信息传递与特征聚合，使每个节点不仅能够学习自身的特征，还能够学习周围节点的特征以及节点之间的关系，从而获得更加丰富的特征表示。</p>
 <p>与传统的神经网络不同，图神经网络关注的不仅是数据本身，还关注<strong>数据与数据之间的关联关系</strong>。</p>
 <p>传统神经网络通常处理具有固定结构的数据，例如 CNN 处理图像、RNN 处理序列，而现实世界中有很多数据并不具备这种规则结构，而是由不同的实体及实体之间的关系组成的。</p>
@@ -2174,6 +2177,212 @@ r_i=h_i-\frac{1}{|\mathcal S(v_i)|}\sum_{v_j\in\mathcal S(v_i)}h_j
 <p>完整方法的平均结果最好，说明单独使用残差或分类器并不足够，残差与类别原型的组合是关键。FA 在 Elliptic、T-Finance 的 AUROC 高于完整模型，说明原始表示也有判别价值。注意 Table 5 的完整模型 AUROC 与 Table 2 略有不同（Question 数值不同），这里按原表分别记录，不擅自合并。</p>
 <h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>本文提出了一种面向零样本与少样本图异常检测的图基础模型 AnomalyGFM，通过节点表示残差与类别原型对齐机制，学习具有跨图泛化能力的异常判别特征，并利用少样本提示微调实现对新图数据的快速适应。同时，引入子图推理机制，降低大规模图数据的推理开销。11 个图异常检测数据集上的实验结果验证了模型的有效性、泛化能力和可扩展性。</p>
 <p>然而，该模型仍存在一定的局限性：预训练依赖带标签的图数据，残差特征的有效性依赖于邻域特征差异的假设，仅使用两个类别原型可能难以充分描述复杂多样的异常模式，子图采样也可能造成部分结构信息丢失。此外，模型的异常评分对超参数的选择存在一定依赖。未来可从无监督预训练、多原型学习、自适应子图采样和动态超参数调整等方面进一步改进模型。</p>
+<p><a id="anomalygfm-reproduction"></a></p>
+<h1 id="AnomalyGFM-复现记录"><a href="#AnomalyGFM-复现记录" class="headerlink" title="AnomalyGFM 复现记录"></a>AnomalyGFM 复现记录</h1><p>上面的实验部分整理的是<strong>论文报告的结果</strong>。下面记录我实际运行的复现流程和输出，两者分别展示。</p>
+<p><a href="/labs/anomalygfm/">打开完整交互演示</a> · <a href="/labs/anomalygfm/anomalygfm-reproduction.zip">下载本地复现包</a> · <a href="/labs/anomalygfm/manifest.json">查看数据与结果指纹</a></p>
+<h2 id="在线演示"><a href="#在线演示" class="headerlink" title="在线演示"></a>在线演示</h2><p>可以切换 Disney、Reddit、Amazon，以及 Zero-shot / 正常节点 1、5、10-shot，查看图结构、高风险节点、异常分数、真实标签、特征与残差投影、类别原型、训练损失和 ROC/PR 曲线。</p>
+<p><strong>线上版读取已经完成的 12 组真实模型运行结果，不在浏览器里重新训练或推理。</strong> 点击“载入实验结果”只载入对应 JSON。图中的点、边、分数和曲线都来自实际数据与模型输出，没有使用演示用的随机指标。</p>
+
+<div style="margin:1.5rem 0;padding:1.2rem;border:1px solid #d9dde5;border-radius:12px;">
+  <p style="margin-top:0;">演示按需加载：阅读文章时不会下载图数据，也不会启动绘图。</p>
+  <button id="anomalygfm-load" type="button" aria-controls="anomalygfm-embed" aria-expanded="false" style="padding:.7rem 1.1rem;border:0;border-radius:6px;background:#27745d;color:white;font-size:1rem;cursor:pointer;">加载交互演示</button>
+  <a href="/labs/anomalygfm/" target="_blank" rel="noopener" style="margin-left:1rem;">在独立页面打开</a>
+</div>
+<div id="anomalygfm-embed" aria-live="polite"></div>
+<script src="/labs/anomalygfm/embed.js" defer=""></script>
+
+
+<h2 id="代码与数据"><a href="#代码与数据" class="headerlink" title="代码与数据"></a>代码与数据</h2><p>以作者仓库 <a target="_blank" rel="noopener" href="https://github.com/mala-lab/AnomalyGFM/tree/bf07e59af65eac521aeb6a19632f8fd7f99661bf">mala-lab/AnomalyGFM</a> 的 <code>bf07e59af65eac521aeb6a19632f8fd7f99661bf</code> 为参考版本，使用作者提供的 SVD 对齐数据。源图为 Facebook，目标图选择 Disney、Reddit 和 Amazon U-P-U。</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>用途</th>
+<th align="right">节点数</th>
+<th align="right">无向边数</th>
+<th align="right">实际输入维度</th>
+<th align="right">真实异常节点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Facebook</td>
+<td>预训练</td>
+<td align="right">1,081</td>
+<td align="right">27,552</td>
+<td align="right">8</td>
+<td align="right">25</td>
+</tr>
+<tr>
+<td>Disney</td>
+<td>跨图评价</td>
+<td align="right">124</td>
+<td align="right">335</td>
+<td align="right">8</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>跨图评价</td>
+<td align="right">10,984</td>
+<td align="right">84,008</td>
+<td align="right">8</td>
+<td align="right">366</td>
+</tr>
+<tr>
+<td>Amazon U-P-U</td>
+<td>跨图评价</td>
+<td align="right">10,224</td>
+<td align="right">175,608</td>
+<td align="right">8</td>
+<td align="right">693</td>
+</tr>
+</tbody></table>
+<p>边数按去重后的无向边统计，不包含自环。作者提供的 Amazon 文件实际有 10,224 个节点，论文表格为 10,244；这里按文件中的真实值展示。论文所列的原始特征维度与实际使用的 <strong>8 维对齐输入</strong>也分别标注，不混为一谈。</p>
+<p>每个数据文件、固定权重和结果文件都有 SHA256。线上 <code>manifest.json</code> 记录各组结果的文件名、散列和评价指标；实验 JSON 中保留数据、权重、源码及环境指纹。</p>
+<h2 id="预训练"><a href="#预训练" class="headerlink" title="预训练"></a>预训练</h2><p>使用 Facebook 随机抽取的 30% 节点标签，固定 Seed 0，训练 301 轮；隐层维度 300，Adam 学习率为 <code>1e-4</code>。骨干使用与上游有效前向路径等价的两层 GCN，并用稀疏邻接矩阵避免大图上的稠密矩阵开销。</p>
+<p>每轮先计算节点表示，再减去非自环邻居的平均表示得到残差。优化目标遵循官方有效训练代码：BCE、异常残差到异常原型的欧氏对齐，以及权重为 0.1 的正常对齐。保存真实的逐轮损失日志，不做平滑或人工改写。</p>
+<p>这是一项依据上游代码的复现，<strong>没有宣称论文的每个训练设置和所有实验都已严格复刻</strong>。</p>
+<h2 id="目标图评价"><a href="#目标图评价" class="headerlink" title="目标图评价"></a>目标图评价</h2><p>Zero-shot 直接使用冻结的骨干和原型，对目标图计算残差和异常分数；目标标签仅用于评价。</p>
+<p>Few-shot 只选择 1、5、10 个<strong>正常节点</strong>，冻结骨干和两个原型映射层，只调优正常原型的适配层与提示向量。支持节点在评价时排除，避免把已用于调优的节点计入测试成绩。提示调优 25 轮，学习率为 <code>1e-4</code>。</p>
+<p>实现中有一项明确修正：上游 Few-shot 的提示层调用被注释，提示参数没有接入实际原型计算。本地按照论文公式 7 接入 <code>p_normal + adaptation(p_normal) + prompt</code>，并检查提示参数确实更新、骨干保持冻结。</p>
+<p>实际评分使用单位化残差与原型的余弦相似度组合，固定 <code>beta=0.5</code>。这与前文逐式解读的论文点积记号和目标图自适应 beta 规则存在差异，也是指标不能直接等同于原文的原因之一。</p>
+<h2 id="本地结果"><a href="#本地结果" class="headerlink" title="本地结果"></a>本地结果</h2><p>下表直接读取保存的模型输出。AUPRC 使用 <code>average_precision_score</code>，与上游代码的 AP 口径一致；不是梯形积分版本的 PR-AUC。</p>
+<table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>模式</th>
+<th align="right">评价节点</th>
+<th align="right">本地 AUROC</th>
+<th align="right">本地 AUPRC (AP)</th>
+<th align="right">论文 AUROC</th>
+<th align="right">论文 AUPRC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Disney</td>
+<td>Zero-shot</td>
+<td align="right">124</td>
+<td align="right">0.6370</td>
+<td align="right">0.0982</td>
+<td align="right">0.6751</td>
+<td align="right">0.1242</td>
+</tr>
+<tr>
+<td>Disney</td>
+<td>1-shot</td>
+<td align="right">123</td>
+<td align="right">0.7009</td>
+<td align="right">0.1160</td>
+<td align="right">0.6649</td>
+<td align="right">0.1223</td>
+</tr>
+<tr>
+<td>Disney</td>
+<td>5-shot</td>
+<td align="right">119</td>
+<td align="right">0.6652</td>
+<td align="right">0.1112</td>
+<td align="right">0.6613</td>
+<td align="right">0.1257</td>
+</tr>
+<tr>
+<td>Disney</td>
+<td>10-shot</td>
+<td align="right">114</td>
+<td align="right">0.6173</td>
+<td align="right">0.0961</td>
+<td align="right">0.6649</td>
+<td align="right">0.1399</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>Zero-shot</td>
+<td align="right">10984</td>
+<td align="right">0.5715</td>
+<td align="right">0.0368</td>
+<td align="right">0.5974</td>
+<td align="right">0.0387</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>1-shot</td>
+<td align="right">10983</td>
+<td align="right">0.5034</td>
+<td align="right">0.0306</td>
+<td align="right">0.5922</td>
+<td align="right">0.0398</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>5-shot</td>
+<td align="right">10979</td>
+<td align="right">0.5031</td>
+<td align="right">0.0306</td>
+<td align="right">0.6023</td>
+<td align="right">0.0401</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>10-shot</td>
+<td align="right">10974</td>
+<td align="right">0.5032</td>
+<td align="right">0.0306</td>
+<td align="right">0.6252</td>
+<td align="right">0.0444</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>Zero-shot</td>
+<td align="right">10224</td>
+<td align="right">0.8411</td>
+<td align="right">0.5563</td>
+<td align="right">0.8417</td>
+<td align="right">0.5790</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>1-shot</td>
+<td align="right">10223</td>
+<td align="right">0.8454</td>
+<td align="right">0.5819</td>
+<td align="right">0.8531</td>
+<td align="right">0.5801</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>5-shot</td>
+<td align="right">10219</td>
+<td align="right">0.8456</td>
+<td align="right">0.5635</td>
+<td align="right">0.8600</td>
+<td align="right">0.5831</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>10-shot</td>
+<td align="right">10214</td>
+<td align="right">0.8503</td>
+<td align="right">0.5575</td>
+<td align="right">0.8649</td>
+<td align="right">0.5895</td>
+</tr>
+</tbody></table>
+<p>本地是 <strong>一个随机种子</strong>，论文 Table 2/3 为三个种子的均值；源图训练轮数、原型输入固定策略、提示调优设置和 beta 也存在差异。表中的论文数值来自<a target="_blank" rel="noopener" href="https://arxiv.org/html/2502.09254v2">论文 v2 Table 2/3</a>，用于对照，不据此宣称严格复现或超过原文。</p>
+<p>结果中 Amazon 的零样本 AUROC 较接近原文，Reddit 的 Few-shot 则下降到接近随机排序，说明正常原型调优并不必然带来提升。不同 shot 的支持节点会从评价集排除，比较时也要注意评价集合的变化。</p>
+<h2 id="图和指标的读法"><a href="#图和指标的读法" class="headerlink" title="图和指标的读法"></a>图和指标的读法</h2><ul>
+<li><strong>图结构颜色是预测，不是真实标签。</strong> 高风险默认取异常分数最高的前 5%，可改为 1%–20%。阈值不使用真实异常比例，调整它不改变 AUROC/AP。</li>
+<li><strong>分数不是概率。</strong> 风险百分位只表示排序，节点详情同时显示原始分数、真实标签和预测结果。</li>
+<li><strong>大图只抽样展示，全图评价。</strong> 超过 650 个节点的图显示诱导子图，采样包含最高分节点，存在高风险抽样偏向；所有边都是真实边。</li>
+<li><strong>t-SNE 是可视化投影。</strong> 最多抽样 700 个节点；单位化残差与两个原型联合拟合，不把正常/异常原型画到输入特征空间。不同视图的坐标不能直接比较。</li>
+</ul>
+<h2 id="本地运行"><a href="#本地运行" class="headerlink" title="本地运行"></a>本地运行</h2><p>下载复现包后，先安装依赖并下载作者数据。线上没有开放 Python 服务，本地才执行重新训练或推理：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">python <span class="literal">-m</span> venv .venv</span><br><span class="line">.\.venv\Scripts\python.exe <span class="literal">-m</span> pip install <span class="literal">-r</span> requirements.txt</span><br><span class="line">.\.venv\Scripts\python.exe setup_data.py</span><br><span class="line">.\.venv\Scripts\python.exe pipeline.py <span class="literal">--all</span></span><br></pre></td></tr></table></figure>
+
+<p><code>--all</code> 使用保存的 Facebook 权重生成全部配置；需要重新预训练时使用 <code>pipeline.py --train --all</code>。完成后双击 <code>启动网页.cmd</code> 打开完整本地实验室。作者数据由 Google Drive 提供，下载阶段需要网络。</p>
+<p>本地验证包括从保存分数独立复算 AUROC/AP、检查支持集排除、检查图中连边来自真实数据，以及提示参数更新与骨干冻结。复现包保留这些验证脚本。重新运行会生成完整中间表示 NPZ，便于进一步核验；为控制博客体积，线上只部署用于交互展示的 JSON，不上传整套约 200 MB 的中间结果。</p>
+<h2 id="加载方式"><a href="#加载方式" class="headerlink" title="加载方式"></a>加载方式</h2><p>首页不加载实验脚本、模型、权重或图数据。本文只引用一个很小的加载脚本，<strong>点击“加载交互演示”后才创建 iframe</strong>；也可以直接打开独立实验页。关闭内嵌演示会移除 iframe，释放它持有的页面资源。</p>
+<p>实验页首屏只请求 Disney Zero-shot 的约 74 KB JSON；切换配置才读取相应文件，大图每组约 1.3 MB，浏览器最多缓存三组。下载复现包也只在点击链接时发生。因此新增流量和绘图开销主要由主动打开演示的访问者承担；构建和部署时则需要多复制这组静态文件。</p>
 
     </div>
 
@@ -2230,13 +2439,13 @@ r_i=h_i-\frac{1}{|\mathcal S(v_i)|}\sum_{v_j\in\mathcal S(v_i)}h_j
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">43k</span>
+    <span title="站点总字数">45k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">2:36</span>
+    <span title="站点阅读时长">2:44</span>
   </span>
 </div>
 <div class="busuanzi-count">
