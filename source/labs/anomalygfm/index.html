@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnomalyGFM Lab · 图异常检测实验室</title><meta name="description" content="AnomalyGFM 论文复现与交互式图异常检测实验室，展示真实模型推理、节点残差与原型。"><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./readability.css"><link rel="stylesheet" href="./online.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><img src="./favicon.svg" alt="" width="38" height="38"><span>AnomalyGFM</span></a>
+  <div class="workspace-label">课程复现工作空间 <span>KDD ’25</span></div>
+  <nav aria-label="工作台导航">
+    <a class="active" href="#overview" aria-label="实验概览" title="实验概览"><span data-icon="grid"></span>实验概览</a>
+    <a href="#graph-section" aria-label="图结构" title="图结构"><span data-icon="network"></span>图结构</a>
+    <a href="#feature-section" aria-label="特征与原型" title="特征与原型"><span data-icon="scatter"></span>特征与原型</a>
+    <a href="#evaluation" aria-label="实验评估" title="实验评估"><span data-icon="chart"></span>实验评估</a>
+    <a href="#protocol" aria-label="复现说明" title="复现说明"><span data-icon="book"></span>复现说明</a>
+  </nav>
+  <div class="sidebar-note"><h3>残差与原型</h3><p>节点表示 → 邻域残差<br>→ 图无关的类别原型</p><div class="tiny-network" aria-hidden="true"><svg viewBox="0 0 180 75"><path d="M15 42L53 16L80 55L116 25L157 49M53 16L116 25M15 42L80 55L157 49"/><g><circle cx="15" cy="42" r="5"/><circle cx="53" cy="16" r="5"/><circle cx="80" cy="55" r="5"/><circle cx="116" cy="25" r="5"/></g><circle class="outlier" cx="157" cy="49" r="6"/></svg></div></div>
+  <div class="source-card"><span class="status-dot"></span><b>真实实验 · 结果回放</b><p>Facebook 预训练 / PyTorch<br>线上按需读取已保存结果</p></div>
+  <div class="sidebar-footer">高级人工智能 · 论文复现<br></div>
+</aside>
+<main id="overview">
+  <header class="topbar"><div><span class="breadcrumb">研究与复现</span><span class="slash">/</span>图异常检测</div><div class="header-actions"><a href="https://arxiv.org/abs/2502.09254v2" target="_blank" rel="noreferrer"><span data-icon="book"></span>阅读论文</a><a href="https://github.com/mala-lab/AnomalyGFM" target="_blank" rel="noreferrer"><span data-icon="code"></span>官方代码</a><button id="present-btn" class="icon-btn" title="切换演示视图" aria-label="切换演示视图"><span data-icon="expand"></span></button></div></header>
+  <div class="page">
+    <section class="intro"><div><h1>AnomalyGFM 论文复现</h1><p>Facebook 预训练，Disney、Reddit 和 Amazon 跨图评价。</p></div></section>
+    <section class="online-notice" aria-label="在线演示说明"><b>线上展示已完成的真实实验</b><p>切换数据集、Zero/Few-shot、点选节点与特征空间均可交互。此页面不会重新训练或执行 PyTorch 推理；曲线和分数来自保存的 12 组真实运行。</p><a href="./anomalygfm-reproduction.zip" download>下载本地复现包</a><span>代码、固定权重与实验 JSON；首次本地运行需下载作者数据。</span></section><section class="controls card" aria-label="推理配置">
+      <div class="control-field dataset-field"><label for="dataset">目标数据集</label><div class="select-wrap"><span data-icon="database"></span><select id="dataset"><option value="disney">Disney · 共同购买网络</option><option value="reddit">Reddit · 社交网络</option><option value="amazon">Amazon · 商品评论网络</option></select></div></div>
+      <div class="control-field"><label>推理模式</label><div class="segments" id="mode-switch" role="group" aria-label="推理模式"><button class="selected" data-mode="zero" aria-pressed="true">Zero-shot</button><button data-mode="few" aria-pressed="false">Few-shot</button></div></div>
+      <div class="control-field shot-field"><label for="shots">正常支持节点</label><select id="shots" disabled><option value="1">1-shot</option><option value="5" selected>5-shot</option><option value="10">10-shot</option></select></div>
+      <div class="run-block"><button id="run-btn" class="primary"><span data-icon="play"></span>载入实验结果</button><span>Facebook 预训练 · Seed 0</span></div>
+    </section>
+    <div class="result-status" role="status" aria-live="polite"><span id="result-status"><span class="status-dot"></span>正在读取真实运行结果…</span><button id="export-btn" class="text-btn" disabled><span data-icon="download"></span>导出节点分数 CSV</button></div>
+    <div id="progress-panel" hidden><div><b id="progress-message">正在准备…</b><span id="progress-value">0%</span></div><progress id="progress-bar" max="100" value="0"></progress></div>
+    <div id="empty-state" class="card" hidden><h3>此配置的实验结果未能加载</h3><p id="empty-message">请检查网络后重新载入已保存的真实输出。</p></div>
+    <div id="results" class="loading">
+      <section class="stats-grid" aria-label="数据集基本信息">
+        <article class="stat card"><span class="stat-icon" data-icon="network"></span><label>节点数量 </label><strong id="stat-nodes">—</strong><small id="stat-node-note">全图模型推理</small></article>
+        <article class="stat card"><span class="stat-icon" data-icon="link"></span><label>边数量 </label><strong id="stat-edges">—</strong><small>无向边去重 · 不含自环</small></article>
+        <article class="stat card"><span class="stat-icon" data-icon="layers"></span><label>输入特征维度 </label><strong id="stat-features">—</strong><small id="stat-feature-note">官方 SVD 对齐输入</small></article>
+        <article class="stat card anomaly-stat"><span class="stat-icon" data-icon="target"></span><label>真实异常占比 </label><strong id="stat-ratio">—</strong><small id="stat-anomaly-note">仅用于评价与展示</small></article>
+      </section>
+      <section class="workspace-grid" id="graph-section">
+        <article class="card graph-card"><div class="panel-head"><div><h2>图结构 <span id="graph-dataset" class="subtle-pill">Disney</span></h2></div><div class="graph-actions"><button id="graph-reset" class="icon-btn" aria-label="重置图视角" title="重置视角"><span data-icon="reset"></span></button><button id="graph-zoom-out" class="icon-btn" aria-label="缩小图结构">−</button><button id="graph-zoom-in" class="icon-btn" aria-label="放大图结构">＋</button></div></div>
+          <div class="graph-toolbar"><div class="legend"><span><i class="dot teal"></i>其他节点</span><span><i class="dot coral"></i>高风险节点</span><span><i class="dot gold"></i>支持节点</span></div><label class="switch-label"><input id="show-edges" type="checkbox" checked>显示连边</label></div>
+          <div class="graph-stage"><canvas id="graph-canvas" aria-label="交互图：拖动平移，滚轮缩放，点击节点查看详情。可通过右侧风险节点列表选择节点。"></canvas><div class="graph-overlay"><span class="status-dot"></span>预测结果 <span id="graph-mode">ZERO-SHOT</span></div><div class="canvas-hint"><span data-icon="mouse"></span>拖动平移 · 滚轮缩放 · 点击查看节点</div><div id="graph-tooltip" class="plot-tooltip" hidden></div></div>
+          <div class="graph-footer"><span id="graph-sample-note">—</span><label for="budget">高风险比例 <b id="budget-value">5%</b><input id="budget" type="range" min="1" max="20" value="5"></label></div>
+        </article>
+        <aside class="card inspector"><div class="panel-head"><div><h2>节点信息</h2></div><span class="inspector-symbol" data-icon="target"></span></div><div id="node-details"><p class="muted">在图中点击节点，查看模型判断。</p></div><div class="risk-list-head"><h3>高风险节点</h3><span>按异常分数降序</span></div><div id="risk-list" class="risk-list"></div><p class="inspector-note">高风险按分数排序选取，默认前 5%。颜色表示模型预测，不等于真实标签。</p></aside>
+      </section>
+      <section class="analysis-grid" id="feature-section">
+        <article class="card feature-card"><div class="panel-head"><div><h2>特征与原型</h2></div><span class="subtle-pill">t-SNE · 2D</span></div><div class="feature-toolbar"><div class="segments" id="feature-switch" role="group" aria-label="特征空间"><button data-space="input">输入特征</button><button data-space="embedding">节点表示</button><button class="selected" data-space="residual">残差与原型</button></div><button id="feature-reset" class="text-btn" title="重置特征视角">重置视角</button></div><div class="scatter-stage"><canvas id="scatter-canvas" aria-label="节点特征 t-SNE 分布，可拖动、缩放并点击节点。"></canvas><div id="scatter-tooltip" class="plot-tooltip" hidden></div></div><div class="feature-caption"><div class="legend"><span><i class="dot teal"></i>真实正常</span><span><i class="dot coral"></i>真实异常</span><span class="proto-legend">✦ 类别原型</span></div><p id="feature-note">—</p></div></article>
+        <article class="card training-card"><div class="panel-head"><div><h2>训练过程</h2></div><span id="loss-final" class="subtle-pill">—</span></div><div class="segments" id="loss-switch" role="group" aria-label="训练曲线"><button class="selected" data-loss="source">源图预训练</button><button data-loss="tune">提示调优</button></div><div id="loss-chart" class="line-chart"></div><div id="loss-legend" class="legend chart-legend"></div><div class="training-bottom"><div><span>预训练图</span><b>Facebook</b></div><div><span>训练轮数</span><b id="train-epochs">—</b></div><div><span>隐层维度</span><b>300</b></div></div><p id="tune-note" class="small-note">损失为实际逐轮日志，无平滑或人为改写。</p></article>
+      </section>
+      <section id="evaluation"><div class="section-title"><div><h2>实验结果</h2></div><span id="eval-scope">全目标图评价</span></div><div class="evaluation-grid"><article class="card metric-panel"><div class="metric-top"><div><label>AUROC</label><strong id="auroc">—</strong></div><div><label>AUPRC <small>(AP)</small></label><strong id="auprc">—</strong></div></div><div class="curve-tabs segments" id="curve-switch"><button class="selected" data-curve="roc">ROC 曲线</button><button data-curve="pr">PR 曲线</button></div><div id="curve-chart" class="line-chart"></div><p id="curve-note" class="small-note">评价来自真实异常分数，与页面高风险比例无关。</p></article>
+        <article class="card comparison"><div class="panel-head"><div><h2>与论文结果对照</h2><p class="muted" id="compare-setting">—</p></div><a href="https://arxiv.org/html/2502.09254v2" target="_blank" rel="noreferrer" id="paper-table">Table 2</a></div><div class="comparison-legend"><span><i class="dot teal"></i>本地真实运行</span><span><i class="dot gray"></i>论文报告</span></div><div id="comparison-bars"></div><div class="comparison-notice"><span data-icon="info"></span><p id="comparison-note">原文为多次运行均值，本地结果仅作参考。</p></div></article></div></section>
+      <section id="protocol" class="card protocol"><div class="panel-head"><div><h2>复现说明</h2></div><button id="export-json" class="secondary"><span data-icon="download"></span>导出完整实验 JSON</button></div><div class="protocol-grid"><div><h3>跨图推理</h3><p>仅在 Facebook 上预训练。Zero-shot 不读取目标标签参与训练；Few-shot 仅使用选定的正常支持节点，评价时排除这些节点。</p></div><div><h3>采样与阈值</h3><p>图结构和 t-SNE 来自真实数据与模型输出。大图的可视化使用采样，指标基于全量待评价节点。风险百分位不是异常概率。</p></div><div><h3>运行记录</h3><p id="provenance-summary">权重、数据与运行配置均有记录。</p></div></div><details><summary>查看数据来源、计算协议与实验指纹</summary><div id="provenance-details"></div></details></section>
+      <footer class="page-footer"><span>AnomalyGFM Lab <i> / </i> 高级人工智能课程复现</span></footer>
+    </div>
+  </div>
+</main><div id="toast" role="alert" hidden></div><script src="./app.js"></script></body></html>

@@ -29,6 +29,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - labs/anomalygfm/**
   - labs/regularized-logistic-regression/index.html
   - labs/regularized-logistic-regression/app.js
   - labs/regularized-logistic-regression/styles.css
