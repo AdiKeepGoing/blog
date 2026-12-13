@@ -152,8 +152,8 @@
   </main>
 
   <footer>
-    <b>关于可用性：</b>在线演示需作者的电脑保持运行（本地服务 + 临时公网隧道）。
-    若加载不出来，可试试右上角「新标签页打开」重试，或过段时间再来；作者重开隧道后入口地址会更新。
+    <b>关于可用性：</b>在线演示需作者的电脑保持开机，本地服务与固定域名的命名隧道均在线。
+    若加载不出来，可试试右上角「新标签页打开」重试，或过段时间再来。
   </footer>
 
   <script>
@@ -170,28 +170,26 @@
         appNote: document.getElementById("appNote"),
       };
       var state = { url: "" };
-      var SUFFIX = ".trycloudflare.com";
+      var HOST = "food.missadi.cc";
 
-      // 严格校验：仅接受 https:// 后接单一合法 *.trycloudflare.com 主机名；
-      // 不允许用户名密码、端口、路径、查询或片段。有效时返回规范化地址，否则返回 null。
+      // 严格校验：仅接受固定演示域名 https://food.missadi.cc（可选尾斜杠，统一规范化）。
+      // 拒绝其他任何主机、子域后缀伪造、用户名密码、显式端口（含 :443）、路径、查询或片段。
+      // 有效时返回规范化地址，否则返回 null。
       function validatePublicUrl(raw) {
         if (typeof raw !== "string") return null;
         var trimmed = raw.trim();
-        if (!/^https:\/\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.trycloudflare\.com\/?$/.test(trimmed)) {
+        if (!/^https:\/\/food\.missadi\.cc\/?$/i.test(trimmed)) {
           return null;
         }
         var u;
         try { u = new URL(trimmed); } catch (e) { return null; }
         if (u.protocol !== "https:") return null;
+        if (u.hostname.toLowerCase() !== HOST) return null; // 主机严格相等，防伪造
         if (u.username || u.password) return null;
-        if (u.port !== "") return null;
+        if (u.port !== "") return null; // 显式端口（含 :443）一律拒绝
         if (u.pathname !== "/" && u.pathname !== "") return null;
         if (u.search !== "" || u.hash !== "") return null;
-        var host = u.hostname.toLowerCase();
-        if (host.slice(-SUFFIX.length) !== SUFFIX) return null;
-        var label = host.slice(0, -SUFFIX.length);
-        if (label.indexOf(".") !== -1) return null; // 仅允许单层子域
-        return "https://" + host;
+        return "https://" + HOST;
       }
 
       // 状态渲染：所有配置值均以 textContent / 属性赋值方式插入，绝不拼接 HTML
@@ -211,12 +209,12 @@
         }
         if (mode === "invalid") {
           els.statusText.textContent = "演示暂未开放";
-          els.statusMeta.textContent = "登记的入口地址格式无效（仅允许 https:// 开头的 *.trycloudflare.com 公网地址，且不得携带端口、路径或参数），已按未开放处理。";
+          els.statusMeta.textContent = "登记的入口地址格式无效（仅允许固定演示域名 https://food.missadi.cc，且不得携带端口、路径或参数），已按未开放处理。";
           return;
         }
         // open：配置有效
         els.statusText.textContent = "演示入口已登记";
-        els.statusMeta.textContent = "演示需作者的电脑保持运行。若页面加载不顺利，可尝试「新标签页打开」重试，或稍后再来。";
+        els.statusMeta.textContent = "演示经固定域名接入，需作者的电脑开机、本地服务与命名隧道均在线。若页面加载不顺利，可尝试「新标签页打开」重试，或稍后再来。";
         els.loadBtn.disabled = false;
         state.url = cfg.url;
         els.openNewTab.href = cfg.url; // 属性赋值，非 HTML 拼接
