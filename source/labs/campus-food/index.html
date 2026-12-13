@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园美食推荐小助手</title>
+  <style>
+    :root {
+      --bg: #fff8f0;
+      --ink: #2b2118;
+      --ink-soft: #7a6a5c;
+      --primary: #e85d2a;
+      --primary-deep: #c44a1d;
+      --line: #f0e2d4;
+      --card: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; } /* 防止 a.btn 等 display 声明覆盖 hidden 属性 */
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #2b2118;
+      color: #fff6ec;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 26px;
+      background: linear-gradient(135deg, #e85d2a, #f2a93b);
+      border-radius: 12px;
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      box-shadow: 0 3px 10px rgba(232, 93, 42, .4);
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 19px; letter-spacing: 1px; }
+    header p { font-size: 12.5px; color: #c9b8a6; margin-top: 2px; }
+    main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      box-shadow: 0 2px 10px rgba(120, 72, 30, .08);
+    }
+    .feat b { color: var(--primary-deep); }
+
+    .status-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    #statusText { font-size: 16px; font-weight: 700; }
+    #statusMeta { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+    .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button, a.btn {
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all .15s;
+    }
+    #loadBtn { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    #loadBtn:hover:not(:disabled) { background: var(--primary-deep); }
+    #loadBtn:disabled { background: #d8c9bb; border-color: #d8c9bb; color: #7a6a5c; cursor: not-allowed; }
+    a.btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--primary-deep); }
+    a.btn.ghost:hover { border-color: var(--primary); }
+
+    #appArea { margin-top: 18px; }
+    #appFrameWrap {
+      height: calc(100vh - 240px);
+      min-height: 480px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #appFrameWrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    #appNote { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+
+    footer {
+      margin-top: auto;
+      padding: 16px 24px 22px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      border-top: 1px solid var(--line);
+    }
+    footer b { color: var(--primary-deep); }
+
+    @media (max-width: 700px) {
+      #appFrameWrap { height: calc(100vh - 170px); min-height: 420px; }
+      main { padding: 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">🍜</span>
+    <div>
+      <h1>校园美食推荐小助手</h1>
+      <p>奶茶 · 烧烤 · 川菜，也支持自定义关键词 —— 就在校门口</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="feat">🏫 <b>校园查询</b><br />输入学校名称，定位为搜索起点，查询周边 3 公里的美食；也可直接使用网络位置作为参考起点。</div>
+      <div class="feat">🍽️ <b>品类与关键词</b><br />默认搜索奶茶、烧烤、川菜三类；在搜索框填入「火锅」「咖啡」等关键词，可查询自定义品类的真实餐厅。</div>
+      <div class="feat">💰 <b>预算筛选</b><br />平价（人均 &lt;30 元）/ 中档（30-80 元）/ 高档（&gt;80 元）一键筛选，学生党友好。</div>
+      <div class="feat">⭐ <b>评分与排序</b><br />展示人均价格与高德评分（缺失标「暂无」），支持智能推荐 / 按距离 / 按评分排序。</div>
+      <div class="feat">🚶 <b>步行路线</b><br />点「去这里」规划高德真实步行路线；规划不可用时按直线距离估算并在面板中明确标记。</div>
+      <div class="feat">⚠️ <b>数据说明</b><br />如遇服务不可用，页面会以<b>演示数据</b>代替并附说明，方便你分辨看到的店铺是实时信息还是示例。</div>
+    </section>
+
+    <section class="status-card">
+      <div id="statusText">正在读取演示入口配置…</div>
+      <div id="statusMeta"></div>
+      <div class="actions">
+        <button id="loadBtn" type="button" disabled>加载在线助手</button>
+        <a id="openNewTab" class="btn ghost" target="_blank" rel="noopener noreferrer" hidden>新标签页打开 ↗</a>
+      </div>
+    </section>
+
+    <section id="appArea" hidden>
+      <div id="appFrameWrap"></div>
+      <p id="appNote"></p>
+    </section>
+  </main>
+
+  <footer>
+    <b>关于可用性：</b>在线演示需作者的电脑保持运行（本地服务 + 临时公网隧道）。
+    若加载不出来，可试试右上角「新标签页打开」重试，或过段时间再来；作者重开隧道后入口地址会更新。
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var els = {
+        statusText: document.getElementById("statusText"),
+        statusMeta: document.getElementById("statusMeta"),
+        loadBtn: document.getElementById("loadBtn"),
+        openNewTab: document.getElementById("openNewTab"),
+        appArea: document.getElementById("appArea"),
+        appFrameWrap: document.getElementById("appFrameWrap"),
+        appNote: document.getElementById("appNote"),
+      };
+      var state = { url: "" };
+      var SUFFIX = ".trycloudflare.com";
+
+      // 严格校验：仅接受 https:// 后接单一合法 *.trycloudflare.com 主机名；
+      // 不允许用户名密码、端口、路径、查询或片段。有效时返回规范化地址，否则返回 null。
+      function validatePublicUrl(raw) {
+        if (typeof raw !== "string") return null;
+        var trimmed = raw.trim();
+        if (!/^https:\/\/[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.trycloudflare\.com\/?$/.test(trimmed)) {
+          return null;
+        }
+        var u;
+        try { u = new URL(trimmed); } catch (e) { return null; }
+        if (u.protocol !== "https:") return null;
+        if (u.username || u.password) return null;
+        if (u.port !== "") return null;
+        if (u.pathname !== "/" && u.pathname !== "") return null;
+        if (u.search !== "" || u.hash !== "") return null;
+        var host = u.hostname.toLowerCase();
+        if (host.slice(-SUFFIX.length) !== SUFFIX) return null;
+        var label = host.slice(0, -SUFFIX.length);
+        if (label.indexOf(".") !== -1) return null; // 仅允许单层子域
+        return "https://" + host;
+      }
+
+      // 状态渲染：所有配置值均以 textContent / 属性赋值方式插入，绝不拼接 HTML
+      function setStatus(mode, cfg) {
+        els.loadBtn.disabled = true;
+        els.openNewTab.hidden = true;
+        state.url = "";
+        if (mode === "loading") {
+          els.statusText.textContent = "正在读取演示入口配置…";
+          els.statusMeta.textContent = "";
+          return;
+        }
+        if (mode === "closed") {
+          els.statusText.textContent = "演示暂未开放";
+          els.statusMeta.textContent = "作者尚未登记公网演示地址，或演示已下线。可以稍后再来看看，或先阅读上方的功能介绍。";
+          return;
+        }
+        if (mode === "invalid") {
+          els.statusText.textContent = "演示暂未开放";
+          els.statusMeta.textContent = "登记的入口地址格式无效（仅允许 https:// 开头的 *.trycloudflare.com 公网地址，且不得携带端口、路径或参数），已按未开放处理。";
+          return;
+        }
+        // open：配置有效
+        els.statusText.textContent = "演示入口已登记";
+        els.statusMeta.textContent = "演示需作者的电脑保持运行。若页面加载不顺利，可尝试「新标签页打开」重试，或稍后再来。";
+        els.loadBtn.disabled = false;
+        state.url = cfg.url;
+        els.openNewTab.href = cfg.url; // 属性赋值，非 HTML 拼接
+        els.openNewTab.hidden = false;
+      }
+
+      els.loadBtn.addEventListener("click", function () {
+        if (!state.url) return;
+        els.appFrameWrap.innerHTML = "";
+        var frame = document.createElement("iframe");
+        frame.src = state.url;
+        frame.title = "校园美食地图助手在线演示";
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+        frame.setAttribute("loading", "eager");
+        els.appFrameWrap.appendChild(frame);
+        els.appArea.hidden = false;
+        els.appNote.textContent =
+          "已尝试加载在线助手。若内容没有正常显示，可在新标签页打开重试，或稍后再来。";
+      });
+
+      fetch("endpoint.json", { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (cfg) {
+          var url = cfg && typeof cfg.url === "string" ? cfg.url : "";
+          // enabled 只接受严格布尔 true（字符串 "true"、1 等一律视为未开放）
+          var enabled = !!(cfg && cfg.enabled === true);
+          if (!enabled || !url.trim()) return setStatus("closed");
+          var valid = validatePublicUrl(url);
+          if (!valid) return setStatus("invalid");
+          setStatus("open", { url: valid, updatedAt: cfg.updatedAt });
+        })
+        .catch(function () {
+          setStatus("closed");
+          els.statusMeta.textContent = "入口配置文件读取失败，已按未开放处理。可以稍后再试。";
+        });
+    })();
+  </script>
+</body>
+</html>
