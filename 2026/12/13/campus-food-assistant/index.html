@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/avatar.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/avatar.jpg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/avatar.jpg">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"missadi.cc","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.28.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":true,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="这是什么「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。 👉 点击这里进入在线演示  提示：演示实际运行在作者">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用码道打造校园美食推荐小助手">
+<meta property="og:url" content="https://missadi.cc/2026/12/13/campus-food-assistant/index.html">
+<meta property="og:site_name" content="ADI&#39;s Blog">
+<meta property="og:description" content="这是什么「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。 👉 点击这里进入在线演示  提示：演示实际运行在作者">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-13T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T14:27:08.235Z">
+<meta property="article:author" content="ADI">
+<meta property="article:tag" content="AI辅助开发">
+<meta property="article:tag" content="DevOps">
+<meta property="article:tag" content="Node.js">
+<meta property="article:tag" content="高德地图">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://missadi.cc/2026/12/13/campus-food-assistant/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://missadi.cc/2026/12/13/campus-food-assistant/","path":"2026/12/13/campus-food-assistant/","title":"用码道打造校园美食推荐小助手"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用码道打造校园美食推荐小助手 | ADI's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+<script>
+function showBuyMeCoffeeQR() {
+  var modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;display:flex;justify-content:center;align-items:center;';
+  modal.onclick = function() {
+    document.body.removeChild(modal);
+  };
+  
+  var imgContainer = document.createElement('div');
+  imgContainer.style.cssText = 'background:white;padding:20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.3);text-align:center;';
+  imgContainer.onclick = function(e) {
+    e.stopPropagation();
+  };
+  
+  var img = document.createElement('img');
+  img.src = '/images/QRcode.jpg';
+  img.style.cssText = 'max-width:300px;max-height:300px;';
+  
+  var title = document.createElement('p');
+  title.textContent = 'Buy Me a Coffee';
+  title.style.cssText = 'margin-top:15px;font-size:18px;font-weight:bold;color:#333;';
+  
+  var desc = document.createElement('p');
+  desc.textContent = '扫码支持一下吧~';
+  desc.style.cssText = 'margin-top:5px;font-size:14px;color:#666;';
+  
+  var closeBtn = document.createElement('button');
+  closeBtn.textContent = '关闭';
+  closeBtn.style.cssText = 'margin-top:15px;padding:8px 24px;background:#333;color:white;border:none;border-radius:5px;cursor:pointer;';
+  closeBtn.onclick = function(e) {
+    e.stopPropagation();
+    document.body.removeChild(modal);
+  };
+  
+  imgContainer.appendChild(img);
+  imgContainer.appendChild(title);
+  imgContainer.appendChild(desc);
+  imgContainer.appendChild(closeBtn);
+  modal.appendChild(imgContainer);
+  document.body.appendChild(modal);
+}
+</script>
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style><link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">ADI's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">业精于勤，行成于思</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-校园美食"><a href="/labs/campus-food/" rel="section"><i class="fa fa-utensils fa-fw"></i>校园美食</a></li><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">这是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%BD%AE-AI-%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91"><span class="nav-number">2.</span> <span class="nav-text">三轮 AI 辅助开发</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MCP-%E4%B8%8E-Skill-%E7%9A%84%E8%A7%92%E8%89%B2"><span class="nav-number">3.</span> <span class="nav-text">MCP 与 Skill 的角色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%BC%94%E7%A4%BA%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">4.</span> <span class="nav-text">真实数据与演示数据的区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1-%E4%B8%B4%E6%97%B6%E5%85%AC%E7%BD%91%E9%9A%A7%E9%81%93"><span class="nav-number">5.</span> <span class="nav-text">架构：本地服务 + 临时公网隧道</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="ADI"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">ADI</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">16</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">31</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+          <a href="https://github.com/AdiKeepGoing" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;AdiKeepGoing" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+          <a href="/muzd0925@gmail.com" title="E-Mail → muzd0925@gmail.com" rel="noopener me"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+          <a href="javascript:void(0);" onclick="javascript:showBuyMeCoffeeQR()" title="BMC"><i class="fas fa-coffee fa-fw"></i>BMC</a>
+      </span>
+      <span class="links-of-author-item">
+          <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://missadi.cc/2026/12/13/campus-food-assistant/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="ADI">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="ADI's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用码道打造校园美食推荐小助手 | ADI's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用码道打造校园美食推荐小助手
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-13 00:00:00 / 修改时间：14:27:08" itemprop="dateCreated datePublished" datetime="2026-12-13T00:00:00+00:00">2026-12-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95/" itemprop="url" rel="index"><span itemprop="name">实验记录</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.4k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h2 id="这是什么"><a href="#这是什么" class="headerlink" title="这是什么"></a>这是什么</h2><p>「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。</p>
+<p>👉 <a href="/labs/campus-food/">点击这里进入在线演示</a></p>
+<blockquote>
+<p>提示：演示实际运行在作者本机，依赖作者电脑开机、本地服务在线且临时隧道未重启。如果页面显示”演示暂未开放”或加载空白，说明此刻服务不在线，可以稍后再来。</p>
+</blockquote>
+<h2 id="三轮-AI-辅助开发"><a href="#三轮-AI-辅助开发" class="headerlink" title="三轮 AI 辅助开发"></a>三轮 AI 辅助开发</h2><p>整个项目由华为云码道（CodeArts 代码智能体）辅助完成，按真实开发顺序大致分三轮，之后还有几项后续完善：</p>
+<p><strong>第一轮 · 基础校园地图。</strong> 依据项目内 <code>food-recommender</code> 技能（Skill）的推荐规则，生成了纯静态前端第一版：输入学校名称定位搜索起点，查询周边 3 公里的奶茶、烧烤、川菜三类餐厅；高德地图展示点位，左侧列表显示店名、距离、人均价格、评分（缺失标”暂无”）并支持排序；点击餐厅在地图上定位并弹出详情。技能里的”地图服务不可用时必须明确标记演示数据”从这一轮起就是硬约束，落地为顶部横幅与卡片角标。</p>
+<p><strong>第二轮 · 预算推荐和步行路线。</strong> 补齐技能要求的其余规则：平价（&lt;30 元）&#x2F; 中档（30-80 元）&#x2F; 高档（&gt;80 元）预算筛选、基于评分与距离的一句推荐理由，以及「去这里」步行路线规划——高德真实步行路线为主，规划不可用时回退为”直线距离 ×1.3”估算并在面板中明确标记，地图绘制示意虚线。</p>
+<p><strong>第三轮 · 兼容性 &#x2F; 距离 &#x2F; 凭据与布局修复。</strong> 实际联调暴露的问题集中收尾：修复高德接口把电话等字段返回为空数组导致整批解析失败（真实数据评分全部显示”暂无”的根因）；零距离与无效距离改用坐标直线距离重算；修正把一个高德 Key 同时用于两类服务的错误——新增无第三方依赖的本地 Node 服务 <code>server.js</code>，仅监听 127.0.0.1、静态路径白名单，Web 服务 Key 只在服务端环境变量中经同源 <code>/api/poi/around</code> 路由使用，JS API 安全密钥按官方 serviceHost 规范经 <code>/_AMapService</code> 代理；窄屏下搜索区改为可用的换行布局。</p>
+<p><strong>后续完善。</strong> 在三轮之后陆续加入：自定义美食关键词查询（空词保持默认三品类）、高德 IP 粗定位参考起点、12 项基于 Node 标准库的服务回归测试（外部地图响应全部模拟），以及本博客实验入口页。</p>
+<h2 id="MCP-与-Skill-的角色"><a href="#MCP-与-Skill-的角色" class="headerlink" title="MCP 与 Skill 的角色"></a>MCP 与 Skill 的角色</h2><ul>
+<li><strong>Skill（food-recommender）</strong>：项目内技能文件，相当于给智能体的”产品规则书”。预算区间、评分优先、推荐理由、步行路线、”演示数据必须明确标记”这些行为约束都来自它，每一轮开发都以它为验收准绳。</li>
+<li><strong>MCP（AmapMaps）</strong>：高德地图工具集，已在本项目中连接。开发过程中用 <code>maps_text_search</code> 做过只读查询验证——例如查询”武汉理工大学”，返回余家头、鉴湖、马房山等校区的名称与公开地址，确认关键字搜索通道可用后再对照应用行为。</li>
+</ul>
+<h2 id="真实数据与演示数据的区别"><a href="#真实数据与演示数据的区别" class="headerlink" title="真实数据与演示数据的区别"></a>真实数据与演示数据的区别</h2><p>这是本项目最强调的一条约束：<strong>绝不允许静默混用</strong>。</p>
+<ul>
+<li>真实模式下，列表展示高德实时 POI（含评分与人均），顶部无任何警示；</li>
+<li>任一环节失败（未配置凭据、Key 无效、配额不足、网络异常、学校定位失败），页面顶部出现黄色横幅，分项说明”地图 &#x2F; 餐厅查询 &#x2F; 路线”三类状态，卡片右上角带”演示”角标；</li>
+<li>步行路线规划失败时回退为”直线距离 ×1.3”估算，面板内以黄色警示明确标记”估算值”，地图绘制示意虚线；规划成功则标注”数据来源：高德步行路线规划”。</li>
+</ul>
+<h2 id="架构：本地服务-临时公网隧道"><a href="#架构：本地服务-临时公网隧道" class="headerlink" title="架构：本地服务 + 临时公网隧道"></a>架构：本地服务 + 临时公网隧道</h2><p>需要特别说明的是部署方式——<strong>它并不是部署在云服务器（ECS）上的常驻服务</strong>：</p>
+<ol>
+<li>应用运行在作者本机的 Node 服务上（Node 内置模块实现，仅监听 127.0.0.1，静态文件走白名单）；</li>
+<li>通过 Cloudflare Quick Tunnel（<code>cloudflared tunnel --url http://127.0.0.1:8080</code>）生成一个一次性的临时公网地址（<code>https://xxxx.trycloudflare.com</code>）；</li>
+<li>博客的 <a href="/labs/campus-food/">实验入口页</a> 只登记这个入口地址（<code>endpoint.json</code>），访客点击后经 iframe 加载完整应用；</li>
+<li>隧道地址每次重启都会变化，作者会用更新脚本改写 <code>endpoint.json</code> 并重新发布博客；演示下线时则把 <code>enabled</code> 置为 false，入口页自动显示”演示暂未开放”。</li>
+</ol>
+<p>因此，能用的时候请珍惜——那意味着作者的电脑正开着；打不开的时候，说明它正在休息。🙂</p>
+<p>👉 <a href="/labs/campus-food/">进入校园美食推荐小助手</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/DevOps/" rel="tag"># DevOps</a>
+              <a href="/tags/AI%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91/" rel="tag"># AI辅助开发</a>
+              <a href="/tags/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE/" rel="tag"># 高德地图</a>
+              <a href="/tags/Node-js/" rel="tag"># Node.js</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/22/paper05/" rel="prev" title="paper05">
+                  <i class="fa fa-angle-left"></i> paper05
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments utterances-container"></div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">ADI</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">46k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">2:49</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"AdiKeepGoing/blog-comments","issue_term":"pathname","theme":"github-light"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+(function() {
+  // 仅在桌面端加载 Live2D（屏幕宽度 >= 768px）
+  if (window.innerWidth < 768) return;
+
+  var script = document.createElement('script');
+  script.src = '/live2dw/lib/L2Dwidget.min.js';
+  script.onload = function() {
+    L2Dwidget.init({
+      "model": {"jsonPath": "/live2dw/assets/hijiki.model.json"},
+      "display": {"position": "right", "width": 150, "height": 150, "hOffset": -30, "vOffset": 10},
+      "mobile": {"show": false, "scale": 0.5},
+      "react": {"opacityDefault": 0.9, "opacityOnHover": 1},
+      "log": false,
+      "pluginJsPath": "lib/",
+      "pluginModelPath": "assets/",
+      "pluginRootPath": "live2dw/",
+      "tagMode": false
+    });
+  };
+  document.body.appendChild(script);
+})();
+</script>
+
+</body>
+</html>
