@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"missadi.cc","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.28.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"always","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":true,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="这是什么「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。 👉 点击这里进入在线演示  提示：演示经固定域名 f">
+    <meta name="description" content="📌用华为云码道多轮对话开发校园美食助手，记录地图查询、预算推荐、步行路线与固定域名部署过程">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用码道打造校园美食推荐小助手">
 <meta property="og:url" content="https://missadi.cc/2026/12/13/campus-food-assistant/index.html">
 <meta property="og:site_name" content="ADI&#39;s Blog">
-<meta property="og:description" content="这是什么「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。 👉 点击这里进入在线演示  提示：演示经固定域名 f">
+<meta property="og:description" content="📌用华为云码道多轮对话开发校园美食助手，记录地图查询、预算推荐、步行路线与固定域名部署过程">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-13T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T16:49:10.626Z">
+<meta property="article:modified_time" content="2026-12-14T00:00:00.000Z">
 <meta property="article:author" content="ADI">
 <meta property="article:tag" content="AI辅助开发">
 <meta property="article:tag" content="DevOps">
@@ -116,7 +116,6 @@ function showBuyMeCoffeeQR() {
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
@@ -229,7 +228,8 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style></head>
+</style><link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
+</head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -289,7 +289,7 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">这是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%BD%AE-AI-%E8%BE%85%E5%8A%A9%E5%BC%80%E5%8F%91"><span class="nav-number">2.</span> <span class="nav-text">三轮 AI 辅助开发</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MCP-%E4%B8%8E-Skill-%E7%9A%84%E8%A7%92%E8%89%B2"><span class="nav-number">3.</span> <span class="nav-text">MCP 与 Skill 的角色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%BC%94%E7%A4%BA%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">4.</span> <span class="nav-text">真实数据与演示数据的区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1-%E5%9B%BA%E5%AE%9A%E5%9F%9F%E5%90%8D%E5%91%BD%E5%90%8D%E9%9A%A7%E9%81%93"><span class="nav-number">5.</span> <span class="nav-text">架构：本地服务 + 固定域名命名隧道</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%A0%A1%E5%9B%AD%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%8D%90%E5%B0%8F%E5%8A%A9%E6%89%8B"><span class="nav-number">1.</span> <span class="nav-text">校园美食推荐小助手</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C"><span class="nav-number">1.1.</span> <span class="nav-text">一、在线体验</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%A4%9A%E8%BD%AE%E5%AF%B9%E8%AF%9D%E5%BC%80%E5%8F%91%E8%BF%87%E7%A8%8B"><span class="nav-number">1.2.</span> <span class="nav-text">二、多轮对话开发过程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81MCP-%E4%B8%8E-Skill-%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="nav-number">1.3.</span> <span class="nav-text">三、MCP 与 Skill 的作用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="nav-number">1.4.</span> <span class="nav-text">四、真实数据与异常处理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%9B%BA%E5%AE%9A%E5%9F%9F%E5%90%8D%E4%B8%8E%E5%8D%9A%E5%AE%A2%E9%83%A8%E7%BD%B2"><span class="nav-number">1.5.</span> <span class="nav-text">五、固定域名与博客部署</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%9C%AC%E5%9C%B0%E5%90%AF%E5%8A%A8%E4%B8%8E%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8"><span class="nav-number">1.6.</span> <span class="nav-text">六、本地启动与日常使用</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -310,7 +310,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -370,7 +370,7 @@ mjx-container[display="true"] + br {
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="用码道打造校园美食推荐小助手 | ADI's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="📌用华为云码道多轮对话开发校园美食助手，记录地图查询、预算推荐、步行路线与固定域名部署过程">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -384,9 +384,15 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">发表于</span>
-      
 
-      <time title="创建时间：2026-12-13 00:00:00 / 修改时间：16:49:10" itemprop="dateCreated datePublished" datetime="2026-12-13T00:00:00+00:00">2026-12-13</time>
+      <time title="创建时间：2026-12-13 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-13T00:00:00+00:00">2026-12-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-14 00:00:00" itemprop="dateModified" datetime="2026-12-14T00:00:00+00:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -394,7 +400,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95/" itemprop="url" rel="index"><span itemprop="name">实验记录</span></a>
+          <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">学习笔记</span></a>
         </span>
     </span>
 
@@ -412,44 +418,52 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>1.6k</span>
+      <span>1.8k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>6 分钟</span>
+      <span>7 分钟</span>
     </span>
 </div>
 
+            <div class="post-description">📌用华为云码道多轮对话开发校园美食助手，记录地图查询、预算推荐、步行路线与固定域名部署过程</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="这是什么"><a href="#这是什么" class="headerlink" title="这是什么"></a>这是什么</h2><p>「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。</p>
-<p>👉 <a href="/labs/campus-food/">点击这里进入在线演示</a></p>
+    <div class="post-body" itemprop="articleBody"><h1 id="校园美食推荐小助手"><a href="#校园美食推荐小助手" class="headerlink" title="校园美食推荐小助手"></a>校园美食推荐小助手</h1><p>「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。</p>
+<span id="more"></span>
+
+<h2 id="一、在线体验"><a href="#一、在线体验" class="headerlink" title="一、在线体验"></a>一、在线体验</h2><blockquote>
+<p><a href="/labs/campus-food/">打开校园美食推荐小助手</a></p>
+<p>也可以通过固定域名 <a target="_blank" rel="noopener" href="https://food.missadi.cc/">food.missadi.cc</a> 直接访问。</p>
+</blockquote>
+<p>输入学校名称（例如“武汉理工大学”），再按需要填写“火锅”“咖啡”等美食关键词。关键词留空时，默认查询奶茶、烧烤和川菜；查询后可以继续筛选预算、调整排序，点击餐厅查看地图位置与步行路线。</p>
 <blockquote>
 <p>提示：演示经固定域名 <code>food.missadi.cc</code> 接入，实际运行在作者本机，依赖作者电脑开机、本地服务（127.0.0.1:8080）与 <code>campus-food</code> 命名隧道在线。”演示暂未开放”表示入口已被作者关闭；页面加载不出来可能是服务、网络或嵌入加载等原因，可在新标签页打开重试，并由作者检查本地服务与命名隧道状态。</p>
 </blockquote>
-<h2 id="三轮-AI-辅助开发"><a href="#三轮-AI-辅助开发" class="headerlink" title="三轮 AI 辅助开发"></a>三轮 AI 辅助开发</h2><p>整个项目由华为云码道（CodeArts 代码智能体）辅助完成，按真实开发顺序大致分三轮，之后还有几项后续完善：</p>
+<h2 id="二、多轮对话开发过程"><a href="#二、多轮对话开发过程" class="headerlink" title="二、多轮对话开发过程"></a>二、多轮对话开发过程</h2><p>整个项目由华为云码道（CodeArts 代码智能体）辅助完成，按真实开发顺序大致分三轮，之后还有几项后续完善：</p>
 <p><strong>第一轮 · 基础校园地图。</strong> 依据项目内 <code>food-recommender</code> 技能（Skill）的推荐规则，生成了纯静态前端第一版：输入学校名称定位搜索起点，查询周边 3 公里的奶茶、烧烤、川菜三类餐厅；高德地图展示点位，左侧列表显示店名、距离、人均价格、评分（缺失标”暂无”）并支持排序；点击餐厅在地图上定位并弹出详情。技能里的”地图服务不可用时必须明确标记演示数据”从这一轮起就是硬约束，落地为顶部横幅与卡片角标。</p>
 <p><strong>第二轮 · 预算推荐和步行路线。</strong> 补齐技能要求的其余规则：平价（&lt;30 元）&#x2F; 中档（30-80 元）&#x2F; 高档（&gt;80 元）预算筛选、基于评分与距离的一句推荐理由，以及「去这里」步行路线规划——高德真实步行路线为主，规划不可用时回退为”直线距离 ×1.3”估算并在面板中明确标记，地图绘制示意虚线。</p>
 <p><strong>第三轮 · 兼容性 &#x2F; 距离 &#x2F; 凭据与布局修复。</strong> 实际联调暴露的问题集中收尾：修复高德接口把电话等字段返回为空数组导致整批解析失败（真实数据评分全部显示”暂无”的根因）；零距离与无效距离改用坐标直线距离重算；修正把一个高德 Key 同时用于两类服务的错误——新增无第三方依赖的本地 Node 服务 <code>server.js</code>，仅监听 127.0.0.1、静态路径白名单，Web 服务 Key 只在服务端环境变量中经同源 <code>/api/poi/around</code> 路由使用，JS API 安全密钥按官方 serviceHost 规范经 <code>/_AMapService</code> 代理；窄屏下搜索区改为可用的换行布局。</p>
 <p><strong>后续完善。</strong> 在三轮之后陆续加入：自定义美食关键词查询（空词保持默认三品类）、高德 IP 粗定位参考起点、12 项基于 Node 标准库的服务回归测试（外部地图响应全部模拟），以及本博客实验入口页。</p>
-<h2 id="MCP-与-Skill-的角色"><a href="#MCP-与-Skill-的角色" class="headerlink" title="MCP 与 Skill 的角色"></a>MCP 与 Skill 的角色</h2><ul>
+<h2 id="三、MCP-与-Skill-的作用"><a href="#三、MCP-与-Skill-的作用" class="headerlink" title="三、MCP 与 Skill 的作用"></a>三、MCP 与 Skill 的作用</h2><ul>
 <li><strong>Skill（food-recommender）</strong>：项目内技能文件，相当于给智能体的”产品规则书”。预算区间、评分优先、推荐理由、步行路线、”演示数据必须明确标记”这些行为约束都来自它，每一轮开发都以它为验收准绳。</li>
 <li><strong>MCP（AmapMaps）</strong>：高德地图工具集，已在本项目中连接。开发过程中用 <code>maps_text_search</code> 做过只读查询验证——例如查询”武汉理工大学”，返回余家头、鉴湖、马房山等校区的名称与公开地址，确认关键字搜索通道可用后再对照应用行为。</li>
 </ul>
-<h2 id="真实数据与演示数据的区别"><a href="#真实数据与演示数据的区别" class="headerlink" title="真实数据与演示数据的区别"></a>真实数据与演示数据的区别</h2><p>这是本项目最强调的一条约束：<strong>绝不允许静默混用</strong>。</p>
+<h2 id="四、真实数据与异常处理"><a href="#四、真实数据与异常处理" class="headerlink" title="四、真实数据与异常处理"></a>四、真实数据与异常处理</h2><p>地图服务涉及网络、凭据与接口配额，页面需要明确区分真实查询结果、演示内容和估算路线：</p>
 <ul>
-<li>真实模式下，列表展示高德实时 POI（含评分与人均），顶部无任何警示；</li>
-<li>任一环节失败（未配置凭据、Key 无效、配额不足、网络异常、学校定位失败），页面顶部出现黄色横幅，分项说明”地图 &#x2F; 餐厅查询 &#x2F; 路线”三类状态，卡片右上角带”演示”角标；</li>
+<li>餐厅查询正常时，列表展示高德返回的真实 POI，评分和人均消费以接口是否提供为准，缺失时显示“暂无”；</li>
+<li>查询成功但没有匹配结果时，显示无结果提示，可以更换学校或关键词；</li>
+<li>餐厅查询失败并进入演示模式时，页面显示相应提示，演示餐厅带有角标；</li>
 <li>步行路线规划失败时回退为”直线距离 ×1.3”估算，面板内以黄色警示明确标记”估算值”，地图绘制示意虚线；规划成功则标注”数据来源：高德步行路线规划”。</li>
 </ul>
-<h2 id="架构：本地服务-固定域名命名隧道"><a href="#架构：本地服务-固定域名命名隧道" class="headerlink" title="架构：本地服务 + 固定域名命名隧道"></a>架构：本地服务 + 固定域名命名隧道</h2><p>需要特别说明的是部署方式——<strong>它并不是部署在云服务器（ECS）上的常驻服务</strong>：</p>
+<h2 id="五、固定域名与博客部署"><a href="#五、固定域名与博客部署" class="headerlink" title="五、固定域名与博客部署"></a>五、固定域名与博客部署</h2><p>需要特别说明的是部署方式——<strong>它并不是部署在云服务器（ECS）上的常驻服务</strong>：</p>
 <ol>
 <li>应用运行在作者本机的 Node 服务上（Node 内置模块实现，仅监听 127.0.0.1:8080，静态文件走白名单）；</li>
 <li>通过 Cloudflare 命名隧道 <code>campus-food</code> 把固定域名映射到本机服务，完整链路为：<strong>GitHub Pages 博客入口 → <code>https://food.missadi.cc</code> → campus-food 命名隧道 → 本机 127.0.0.1:8080</strong>；</li>
@@ -458,7 +472,11 @@ mjx-container[display="true"] + br {
 </ol>
 <p>项目早期用的是 Cloudflare Quick Tunnel：每次重启生成一次性临时地址（<code>https://xxxx.trycloudflare.com</code>），作者得用更新脚本改写 <code>endpoint.json</code> 并重新发布博客。现已切换为上述固定域名命名隧道，临时隧道仅作为历史方案保留在这段记录里。</p>
 <p>另外，博客站点本身由 GitHub Pages 托管：文章与入口页改动推送到 main 分支后，由已有的 GitHub Actions 自动构建部署，不需要手动执行 hexo 发布命令。</p>
-<p>👉 <a href="/labs/campus-food/">进入校园美食推荐小助手</a></p>
+<h2 id="六、本地启动与日常使用"><a href="#六、本地启动与日常使用" class="headerlink" title="六、本地启动与日常使用"></a>六、本地启动与日常使用</h2><p>在项目根目录打开 PowerShell，运行已有启动脚本：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">powershell <span class="literal">-NoProfile</span> <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> <span class="string">&quot;.\blog-integration\start-local.ps1&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>脚本读取本机凭据文件并启动 Node 服务。启动成功后，先打开 <code>http://127.0.0.1:8080/</code> 检查本地页面，再在另一个终端启动已经配置好的 <code>campus-food</code> 命名隧道。</p>
+<p>两个服务保持运行时，同学就能通过固定域名或博客入口访问。电脑关机、断网或休眠会影响演示，日常重启同一条命名隧道无需修改博客地址。</p>
 
     </div>
 

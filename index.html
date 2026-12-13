@@ -108,7 +108,6 @@ function showBuyMeCoffeeQR() {
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-<link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
 <style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
@@ -221,7 +220,8 @@ mjx-container[display="true"] {
 mjx-container[display="true"] + br {
   display: none;
 }
-</style></head>
+</style><link rel="alternate" href="/atom.xml" title="ADI's Blog" type="application/atom+xml">
+</head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -301,7 +301,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -374,9 +374,15 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">发表于</span>
-      
 
-      <time title="创建时间：2026-12-13 00:00:00 / 修改时间：16:49:10" itemprop="dateCreated datePublished" datetime="2026-12-13T00:00:00+00:00">2026-12-13</time>
+      <time title="创建时间：2026-12-13 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-13T00:00:00+00:00">2026-12-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-14 00:00:00" itemprop="dateModified" datetime="2026-12-14T00:00:00+00:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -384,7 +390,7 @@ mjx-container[display="true"] + br {
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95/" itemprop="url" rel="index"><span itemprop="name">实验记录</span></a>
+          <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">学习笔记</span></a>
         </span>
     </span>
 
@@ -395,14 +401,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>1.6k</span>
+      <span>1.8k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>6 分钟</span>
+      <span>7 分钟</span>
     </span>
 </div>
 
@@ -413,37 +419,15 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <h2 id="这是什么"><a href="#这是什么" class="headerlink" title="这是什么"></a>这是什么</h2><p>「校园美食推荐小助手」是一个以学校名称（或网络位置）为起点的高德地图美食查询页面：搜索周边 3 公里的奶茶、烧烤、川菜，也支持自定义美食关键词（火锅、咖啡）；列表展示店名、距离、人均价格、评分与一句推荐理由，支持预算筛选和智能&#x2F;距离&#x2F;评分排序，点击餐厅可在地图上定位并查看详情，点「去这里」还能规划高德真实步行路线。</p>
-<p>👉 <a href="/labs/campus-food/">点击这里进入在线演示</a></p>
-<blockquote>
-<p>提示：演示经固定域名 <code>food.missadi.cc</code> 接入，实际运行在作者本机，依赖作者电脑开机、本地服务（127.0.0.1:8080）与 <code>campus-food</code> 命名隧道在线。”演示暂未开放”表示入口已被作者关闭；页面加载不出来可能是服务、网络或嵌入加载等原因，可在新标签页打开重试，并由作者检查本地服务与命名隧道状态。</p>
-</blockquote>
-<h2 id="三轮-AI-辅助开发"><a href="#三轮-AI-辅助开发" class="headerlink" title="三轮 AI 辅助开发"></a>三轮 AI 辅助开发</h2><p>整个项目由华为云码道（CodeArts 代码智能体）辅助完成，按真实开发顺序大致分三轮，之后还有几项后续完善：</p>
-<p><strong>第一轮 · 基础校园地图。</strong> 依据项目内 <code>food-recommender</code> 技能（Skill）的推荐规则，生成了纯静态前端第一版：输入学校名称定位搜索起点，查询周边 3 公里的奶茶、烧烤、川菜三类餐厅；高德地图展示点位，左侧列表显示店名、距离、人均价格、评分（缺失标”暂无”）并支持排序；点击餐厅在地图上定位并弹出详情。技能里的”地图服务不可用时必须明确标记演示数据”从这一轮起就是硬约束，落地为顶部横幅与卡片角标。</p>
-<p><strong>第二轮 · 预算推荐和步行路线。</strong> 补齐技能要求的其余规则：平价（&lt;30 元）&#x2F; 中档（30-80 元）&#x2F; 高档（&gt;80 元）预算筛选、基于评分与距离的一句推荐理由，以及「去这里」步行路线规划——高德真实步行路线为主，规划不可用时回退为”直线距离 ×1.3”估算并在面板中明确标记，地图绘制示意虚线。</p>
-<p><strong>第三轮 · 兼容性 &#x2F; 距离 &#x2F; 凭据与布局修复。</strong> 实际联调暴露的问题集中收尾：修复高德接口把电话等字段返回为空数组导致整批解析失败（真实数据评分全部显示”暂无”的根因）；零距离与无效距离改用坐标直线距离重算；修正把一个高德 Key 同时用于两类服务的错误——新增无第三方依赖的本地 Node 服务 <code>server.js</code>，仅监听 127.0.0.1、静态路径白名单，Web 服务 Key 只在服务端环境变量中经同源 <code>/api/poi/around</code> 路由使用，JS API 安全密钥按官方 serviceHost 规范经 <code>/_AMapService</code> 代理；窄屏下搜索区改为可用的换行布局。</p>
-<p><strong>后续完善。</strong> 在三轮之后陆续加入：自定义美食关键词查询（空词保持默认三品类）、高德 IP 粗定位参考起点、12 项基于 Node 标准库的服务回归测试（外部地图响应全部模拟），以及本博客实验入口页。</p>
-<h2 id="MCP-与-Skill-的角色"><a href="#MCP-与-Skill-的角色" class="headerlink" title="MCP 与 Skill 的角色"></a>MCP 与 Skill 的角色</h2><ul>
-<li><strong>Skill（food-recommender）</strong>：项目内技能文件，相当于给智能体的”产品规则书”。预算区间、评分优先、推荐理由、步行路线、”演示数据必须明确标记”这些行为约束都来自它，每一轮开发都以它为验收准绳。</li>
-<li><strong>MCP（AmapMaps）</strong>：高德地图工具集，已在本项目中连接。开发过程中用 <code>maps_text_search</code> 做过只读查询验证——例如查询”武汉理工大学”，返回余家头、鉴湖、马房山等校区的名称与公开地址，确认关键字搜索通道可用后再对照应用行为。</li>
-</ul>
-<h2 id="真实数据与演示数据的区别"><a href="#真实数据与演示数据的区别" class="headerlink" title="真实数据与演示数据的区别"></a>真实数据与演示数据的区别</h2><p>这是本项目最强调的一条约束：<strong>绝不允许静默混用</strong>。</p>
-<ul>
-<li>真实模式下，列表展示高德实时 POI（含评分与人均），顶部无任何警示；</li>
-<li>任一环节失败（未配置凭据、Key 无效、配额不足、网络异常、学校定位失败），页面顶部出现黄色横幅，分项说明”地图 &#x2F; 餐厅查询 &#x2F; 路线”三类状态，卡片右上角带”演示”角标；</li>
-<li>步行路线规划失败时回退为”直线距离 ×1.3”估算，面板内以黄色警示明确标记”估算值”，地图绘制示意虚线；规划成功则标注”数据来源：高德步行路线规划”。</li>
-</ul>
-<h2 id="架构：本地服务-固定域名命名隧道"><a href="#架构：本地服务-固定域名命名隧道" class="headerlink" title="架构：本地服务 + 固定域名命名隧道"></a>架构：本地服务 + 固定域名命名隧道</h2><p>需要特别说明的是部署方式——<strong>它并不是部署在云服务器（ECS）上的常驻服务</strong>：</p>
-<ol>
-<li>应用运行在作者本机的 Node 服务上（Node 内置模块实现，仅监听 127.0.0.1:8080，静态文件走白名单）；</li>
-<li>通过 Cloudflare 命名隧道 <code>campus-food</code> 把固定域名映射到本机服务，完整链路为：<strong>GitHub Pages 博客入口 → <code>https://food.missadi.cc</code> → campus-food 命名隧道 → 本机 127.0.0.1:8080</strong>；</li>
-<li>博客的 <a href="/labs/campus-food/">实验入口页</a> 只登记这个固定入口地址（<code>endpoint.json</code>），访客点击后经 iframe 加载完整应用；</li>
-<li>域名固定不变，日常演示只需启动本地服务并拉起同一条命名隧道，<strong>无需改动博客配置</strong>；演示下线时把 <code>enabled</code> 置为 false 并提交，入口页自动显示”演示暂未开放”——直接关掉终端窗口只会让服务离线，不会自动修改博客。</li>
-</ol>
-<p>项目早期用的是 Cloudflare Quick Tunnel：每次重启生成一次性临时地址（<code>https://xxxx.trycloudflare.com</code>），作者得用更新脚本改写 <code>endpoint.json</code> 并重新发布博客。现已切换为上述固定域名命名隧道，临时隧道仅作为历史方案保留在这段记录里。</p>
-<p>另外，博客站点本身由 GitHub Pages 托管：文章与入口页改动推送到 main 分支后，由已有的 GitHub Actions 自动构建部署，不需要手动执行 hexo 发布命令。</p>
-<p>👉 <a href="/labs/campus-food/">进入校园美食推荐小助手</a></p>
-
+          <p>📌用华为云码道多轮对话开发校园美食助手，记录地图查询、预算推荐、步行路线与固定域名部署过程</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2026/12/13/campus-food-assistant/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -505,7 +489,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -612,7 +596,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -719,7 +703,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -826,7 +810,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -933,7 +917,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1040,7 +1024,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1147,7 +1131,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1254,7 +1238,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1361,7 +1345,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 16:49:10" itemprop="dateModified" datetime="2026-12-13T16:49:10+00:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 17:03:40" itemprop="dateModified" datetime="2026-12-13T17:03:40+00:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
