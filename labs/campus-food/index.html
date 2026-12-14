@@ -91,7 +91,9 @@
 
     #appArea { margin-top: 18px; }
     #appFrameWrap {
+      /* dvh 随移动端地址栏/软键盘收缩，两段声明做旧浏览器回退 */
       height: calc(100vh - 240px);
+      height: calc(100dvh - 240px);
       min-height: 480px;
       background: #fff;
       border: 1px solid var(--line);
@@ -103,7 +105,7 @@
 
     footer {
       margin-top: auto;
-      padding: 16px 24px 22px;
+      padding: 16px 24px calc(22px + env(safe-area-inset-bottom, 0px));
       font-size: 12px;
       color: var(--ink-soft);
       line-height: 1.8;
@@ -112,7 +114,11 @@
     footer b { color: var(--primary-deep); }
 
     @media (max-width: 700px) {
-      #appFrameWrap { height: calc(100vh - 170px); min-height: 420px; }
+      #appFrameWrap {
+        height: calc(100vh - 170px);
+        height: calc(100dvh - 170px);
+        min-height: 420px;
+      }
       main { padding: 16px 12px; }
     }
   </style>
@@ -128,7 +134,7 @@
 
   <main>
     <section class="intro">
-      <div class="feat">🏫 <b>校园查询</b><br />输入学校名称，定位为搜索起点，查询周边 3 公里的美食；也可直接使用网络位置作为参考起点。</div>
+      <div class="feat">🏫 <b>校园查询与浏览器定位</b><br />页面启动会请求浏览器定位授权，成功后自动查询当前位置附近 3 公里的美食（WGS-84 坐标自动转为高德 GCJ-02）；拒绝授权或超时会说明原因并按默认「武汉理工大学」搜索，也可随时输入学校名称搜索或点「重新定位」。</div>
       <div class="feat">🍽️ <b>品类与关键词</b><br />默认搜索奶茶、烧烤、川菜三类；在搜索框填入「火锅」「咖啡」等关键词，可查询自定义品类的真实餐厅。</div>
       <div class="feat">💰 <b>预算筛选</b><br />平价（人均 &lt;30 元）/ 中档（30-80 元）/ 高档（&gt;80 元）一键筛选，学生党友好。</div>
       <div class="feat">⭐ <b>评分与排序</b><br />展示人均价格与高德评分（缺失标「暂无」），支持智能推荐 / 按距离 / 按评分排序。</div>
@@ -227,12 +233,18 @@
         var frame = document.createElement("iframe");
         frame.src = state.url;
         frame.title = "校园美食地图助手在线演示";
+        // sandbox：allow-same-origin 保证应用同源请求（/api/*）正常，allow-scripts 允许应用脚本运行；
+        // sandbox 各 token 均不涉及 Geolocation，不会阻止定位授权
         frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+        // Permissions-Policy 委托：跨源 iframe 必须显式 allow 才能弹浏览器定位授权。
+        // 写法为特性名裸值，仅对 iframe 自身来源生效，不是对任意来源放开（非 "geolocation *"）
+        frame.setAttribute("allow", "geolocation");
         frame.setAttribute("loading", "eager");
         els.appFrameWrap.appendChild(frame);
         els.appArea.hidden = false;
         els.appNote.textContent =
-          "已尝试加载在线助手。若内容没有正常显示，可在新标签页打开重试，或稍后再来。";
+          "已尝试加载在线助手。若内容没有正常显示，可在新标签页打开重试，或稍后再来。" +
+          "手机上若 iframe 内不便弹出定位授权，推荐用「新标签页打开」获得完整体验（含定位授权与全屏地图）。";
       });
 
       fetch("endpoint.json", { cache: "no-store" })
